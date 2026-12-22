@@ -89,7 +89,7 @@ jobs:
           ' "$UPLOAD_RESP"
 
           echo "2. Extracting release.zip on cPanel server..."
-          EXTRACT_RESP=$(curl -sSk --max-time 300 \
+          curl -sSk --max-time 300 \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
             --data-urlencode "cpanel_jsonapi_apiversion=2" \
@@ -99,17 +99,18 @@ jobs:
             --data-urlencode "sourcefiles=${CPANEL_TARGET_DIR}/release.zip" \
             --data-urlencode "destfiles=${CPANEL_TARGET_DIR}" \
             --data-urlencode "doubledecode=0" \
-            "https://${CPANEL_HOST}:2083/json-api/cpanel")
+            -o /tmp/extract.json \
+            "https://${CPANEL_HOST}:2083/json-api/cpanel"
 
-          echo "$EXTRACT_RESP" | head -c 500
-          echo ""
           python3 -c '
           import json, sys
-          d = json.loads(sys.argv[1])
+          with open("/tmp/extract.json") as f:
+              d = json.load(f)
           res = d.get("cpanelresult", {})
           if res.get("error"):
               sys.exit("Extract failed: " + str(res.get("error")))
-          ' "$EXTRACT_RESP"
+          print("Extract succeeded! result:", res.get("data", [{}])[0].get("result"))
+          '
 
           echo "3. Removing temporary release.zip from server..."
           curl -sSk --max-time 60 \
