@@ -1,0 +1,35 @@
+# Archives & raw office docs (keep out of Git)
+*.zip
+*.tar.gz
+*.rar
+*.docx
+*.doc
+*.pub
+*.pptx
+*.xlsx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / JS build outputs (for future framework builds)
+node_modules/
+.next/
+dist/
+build/
+out/
+.cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
