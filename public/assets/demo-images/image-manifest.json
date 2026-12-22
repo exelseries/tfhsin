@@ -1,0 +1,422 @@
+[
+  {
+    "filename": "hero-school-kits.webp",
+    "folder": "hero",
+    "size": "1900x800",
+    "section": "Homepage hero slide",
+    "prompt": "Realistic professional photo of Nigerian NGO volunteers distributing school kits and notebooks to primary school pupils in a bright school courtyard, warm documentary light, no readable text, no watermark",
+    "alt_text": "Volunteers distributing school kits to pupils in Nigeria",
+    "laravel_asset_path": "assets/demo-images/hero/hero-school-kits.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "hero-clean-water-outreach.webp",
+    "folder": "hero",
+    "size": "1900x800",
+    "section": "Homepage hero slide",
+    "prompt": "Realistic Nigerian NGO clean-water and primary health outreach near a borehole tap and health centre courtyard, volunteers and residents, professional documentary style, no readable text, no watermark",
+    "alt_text": "Community members gathering at a clean water outreach",
+    "laravel_asset_path": "assets/demo-images/hero/hero-clean-water-outreach.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "hero-volunteer-team.webp",
+    "folder": "hero",
+    "size": "1900x800",
+    "section": "Homepage hero slide",
+    "prompt": "Realistic Nigerian volunteer team preparing community relief boxes, school supplies and health outreach materials outdoors, optimistic professional NGO campaign image, no readable text, no watermark",
+    "alt_text": "Volunteer team preparing community support supplies",
+    "laravel_asset_path": "assets/demo-images/hero/hero-volunteer-team.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "page-header-field-planning.webp",
+    "folder": "banners",
+    "size": "1900x500",
+    "section": "Inner page header background",
+    "prompt": "Wide banner of NGO field workers and Nigerian community leaders reviewing program plans, maps, and field photos on a table, natural light, no readable text, no watermark",
+    "alt_text": "NGO field team planning a community project",
+    "laravel_asset_path": "assets/demo-images/banners/page-header-field-planning.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "background-community-impact.webp",
+    "folder": "banners",
+    "size": "1900x800",
+    "section": "Overlay section background",
+    "prompt": "Warm community impact scene in Nigeria with NGO staff and residents around outreach materials, subtle depth, suitable behind dark overlay, no readable text, no watermark",
+    "alt_text": "Community impact program in progress",
+    "laravel_asset_path": "assets/demo-images/banners/background-community-impact.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "cause-school-kits.webp",
+    "folder": "causes",
+    "size": "600x400",
+    "section": "Education cause card",
+    "prompt": "Realistic Nigerian pupils receiving backpacks and notebooks from NGO volunteers in a school courtyard, professional charity campaign photo, no readable text, no watermark",
+    "alt_text": "Pupils receiving back-to-school kits",
+    "laravel_asset_path": "assets/demo-images/causes/cause-school-kits.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "cause-clean-water-health-centre.webp",
+    "folder": "causes",
+    "size": "600x400",
+    "section": "Water and health cause card",
+    "prompt": "Clean water support at a Nigerian primary health centre, borehole tap, health workers and community residents, professional NGO photo, no readable text, no watermark",
+    "alt_text": "Clean water support at a primary health centre",
+    "laravel_asset_path": "assets/demo-images/causes/cause-clean-water-health-centre.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "cause-women-livelihood.webp",
+    "folder": "causes",
+    "size": "600x400",
+    "section": "Livelihood cause card",
+    "prompt": "Nigerian women in a livelihood training circle with sewing and craft materials, NGO facilitator assisting, warm realistic professional photo, no readable text, no watermark",
+    "alt_text": "Women taking part in a livelihood training session",
+    "laravel_asset_path": "assets/demo-images/causes/cause-women-livelihood.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "campaign-inclusive-learning.webp",
+    "folder": "causes",
+    "size": "600x400",
+    "section": "Featured campaign media",
+    "prompt": "Inclusive classroom upgrade project in Nigeria with pupils reading together, books, learning materials, and NGO volunteers, bright professional documentary image, no readable text, no watermark",
+    "alt_text": "Inclusive classroom learning space supported by X-NGO",
+    "laravel_asset_path": "assets/demo-images/causes/campaign-inclusive-learning.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "event-health-outreach.webp",
+    "folder": "events",
+    "size": "350x400",
+    "section": "Health outreach event card",
+    "prompt": "Vertical realistic photo of a Nigerian community health outreach registration table with volunteers and residents, professional NGO event preview, no readable text, no watermark",
+    "alt_text": "Community health outreach with residents and volunteers",
+    "laravel_asset_path": "assets/demo-images/events/event-health-outreach.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "event-volunteer-orientation.webp",
+    "folder": "events",
+    "size": "350x400",
+    "section": "Volunteer orientation event card",
+    "prompt": "Vertical realistic photo of a volunteer orientation workshop in Lagos with facilitator and participants, professional NGO training scene, no readable text, no watermark",
+    "alt_text": "Volunteer orientation workshop in Lagos",
+    "laravel_asset_path": "assets/demo-images/events/event-volunteer-orientation.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "event-donor-briefing.webp",
+    "folder": "events",
+    "size": "350x400",
+    "section": "Donor briefing event card",
+    "prompt": "Vertical realistic photo of a donor impact briefing with NGO staff presenting project reports and field photos, professional meeting scene, no readable text, no watermark",
+    "alt_text": "Donor impact briefing with NGO program reports",
+    "laravel_asset_path": "assets/demo-images/events/event-donor-briefing.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-local-giving.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog story image",
+    "prompt": "Realistic professional photo of hands organizing donation materials, notebooks, hygiene items, and supplies for a Nigerian community outreach, no readable text, no watermark",
+    "alt_text": "Local giving materials being organized for a community",
+    "laravel_asset_path": "assets/demo-images/blog/blog-local-giving.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-education-field-notes.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog story image",
+    "prompt": "Realistic photo of field notes, pencils, classroom supplies, and NGO volunteers during an education program visit in Nigeria, no readable text, no watermark",
+    "alt_text": "Field notes and supplies from an education program",
+    "laravel_asset_path": "assets/demo-images/blog/blog-education-field-notes.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-impact-reporting.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog story image",
+    "prompt": "Realistic photo of an NGO team reviewing charts, receipts, and field photos for transparent impact reporting, professional accountability desk, no readable text, no watermark",
+    "alt_text": "NGO team reviewing transparent impact reports",
+    "laravel_asset_path": "assets/demo-images/blog/blog-impact-reporting.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-volunteer-outreach.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog sidebar image",
+    "prompt": "Realistic Nigerian volunteers sorting sealed boxes, school kits, water, and hygiene supplies for community outreach, professional NGO photo, no readable text, no watermark",
+    "alt_text": "Volunteers sorting supplies for community outreach",
+    "laravel_asset_path": "assets/demo-images/blog/blog-volunteer-outreach.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-donor-accountability.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog sidebar image",
+    "prompt": "Realistic donor accountability desk with receipts, field photos, charts, and finance staff reviewing records for a Nigerian NGO, no readable text, no watermark",
+    "alt_text": "Donor accountability documents and field photos",
+    "laravel_asset_path": "assets/demo-images/blog/blog-donor-accountability.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "blog-beneficiary-support.webp",
+    "folder": "blog",
+    "size": "600x400",
+    "section": "Blog sidebar image",
+    "prompt": "Realistic beneficiary registration and support session at a Nigerian community centre with NGO staff assisting residents, no readable text, no watermark",
+    "alt_text": "Beneficiary support registration session",
+    "laravel_asset_path": "assets/demo-images/blog/blog-beneficiary-support.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "about-community-meeting.webp",
+    "folder": "about",
+    "size": "1920x1080",
+    "section": "About page visual",
+    "prompt": "Realistic X-NGO program team meeting with Nigerian community leaders in a modest office, maps and field photos on table, professional documentary style, no readable text, no watermark",
+    "alt_text": "NGO team meeting with community leaders",
+    "laravel_asset_path": "assets/demo-images/about/about-community-meeting.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "about-history-outreach.webp",
+    "folder": "about",
+    "size": "500x300",
+    "section": "About history block",
+    "prompt": "Archival-style community outreach planning table with notebooks, printed photos, pencils, and NGO materials, warm natural light, no readable text, no watermark",
+    "alt_text": "Community outreach planning materials",
+    "laravel_asset_path": "assets/demo-images/about/about-history-outreach.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "about-mission-planning.webp",
+    "folder": "about",
+    "size": "500x300",
+    "section": "About mission block",
+    "prompt": "Realistic NGO staff planning project locations and beneficiary needs on a map and desk, professional Nigerian development program scene, no readable text, no watermark",
+    "alt_text": "NGO staff planning project locations",
+    "laravel_asset_path": "assets/demo-images/about/about-mission-planning.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "team-executive-director.webp",
+    "folder": "team",
+    "size": "480x480",
+    "section": "Leadership portrait fallback",
+    "prompt": "Professional portrait of a Nigerian woman NGO executive director in natural office light, realistic, neutral background, no watermark",
+    "alt_text": "Executive director portrait",
+    "laravel_asset_path": "assets/demo-images/team/team-executive-director.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "team-amina-bello.webp",
+    "folder": "team",
+    "size": "480x480",
+    "section": "Team member portrait",
+    "prompt": "Professional portrait of Amina Bello, Nigerian woman NGO executive director, natural office light, realistic, no watermark",
+    "alt_text": "Amina Bello, Executive Director",
+    "laravel_asset_path": "assets/demo-images/team/team-amina-bello.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "team-chinedu-okafor.webp",
+    "folder": "team",
+    "size": "480x480",
+    "section": "Team member portrait",
+    "prompt": "Professional portrait of Chinedu Okafor, Nigerian man NGO programs lead, natural office light, realistic, no watermark",
+    "alt_text": "Chinedu Okafor, Programs Lead",
+    "laravel_asset_path": "assets/demo-images/team/team-chinedu-okafor.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "team-mariam-yusuf.webp",
+    "folder": "team",
+    "size": "480x480",
+    "section": "Team member portrait",
+    "prompt": "Professional portrait of Mariam Yusuf, Nigerian woman finance and compliance officer, natural office light, realistic, no watermark",
+    "alt_text": "Mariam Yusuf, Finance and Compliance",
+    "laravel_asset_path": "assets/demo-images/team/team-mariam-yusuf.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "team-tomi-adeyemi.webp",
+    "folder": "team",
+    "size": "480x480",
+    "section": "Team member portrait",
+    "prompt": "Professional portrait of Tomi Adeyemi, Nigerian volunteer coordinator, natural outdoor office light, realistic, no watermark",
+    "alt_text": "Tomi Adeyemi, Volunteer Coordinator",
+    "laravel_asset_path": "assets/demo-images/team/team-tomi-adeyemi.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-school-support.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic Nigerian NGO school support outreach with pupils and volunteers distributing school supplies, professional documentary photo, no readable text, no watermark",
+    "alt_text": "School support outreach with pupils and volunteers",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-school-support.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-health-visit.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic Nigerian community health visit with check-in table, volunteers, health worker, and residents, professional documentary photo, no readable text, no watermark",
+    "alt_text": "Community health visit check-in table",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-health-visit.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-clean-water-project.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic clean water project site visit in Nigeria with borehole tap, residents, and NGO field team, professional documentary photo, no readable text, no watermark",
+    "alt_text": "Clean water project site visit",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-clean-water-project.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-volunteer-field-team.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic volunteer field team preparing outreach supplies beside a vehicle and tables in Nigeria, professional NGO documentation image, no readable text, no watermark",
+    "alt_text": "Volunteer field team preparing outreach materials",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-volunteer-field-team.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-women-livelihood.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic Nigerian women livelihood training session with facilitator, small group, notebooks and craft materials, professional documentary photo, no readable text, no watermark",
+    "alt_text": "Women livelihood training session",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-women-livelihood.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "gallery-impact-monitoring.webp",
+    "folder": "gallery",
+    "size": "900x600",
+    "section": "Gallery item",
+    "prompt": "Realistic impact monitoring visit in Nigeria with NGO field officer using checklist and tablet while reviewing project photos with residents, no readable text, no watermark",
+    "alt_text": "Impact monitoring visit with project checklist",
+    "laravel_asset_path": "assets/demo-images/gallery/gallery-impact-monitoring.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "default-card-image.webp",
+    "folder": "defaults",
+    "size": "600x400",
+    "section": "Default card fallback",
+    "prompt": "Realistic clean table with NGO community program materials, notebooks, supplies, and simple office items, no people, no readable text, no watermark",
+    "alt_text": "X-NGO community program materials",
+    "laravel_asset_path": "assets/demo-images/defaults/default-card-image.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "default-portrait.webp",
+    "folder": "defaults",
+    "size": "480x480",
+    "section": "Default portrait fallback",
+    "prompt": "Neutral professional portrait of Nigerian program staff, realistic, simple background, no watermark",
+    "alt_text": "X-NGO program staff portrait",
+    "laravel_asset_path": "assets/demo-images/defaults/default-portrait.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "rel-post-local-giving.webp",
+    "folder": "blog",
+    "size": "80x53",
+    "section": "Related post thumbnail",
+    "prompt": "Related story thumbnail for local giving materials",
+    "alt_text": "Local giving materials thumbnail",
+    "laravel_asset_path": "assets/demo-images/blog/rel-post-local-giving.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "rel-post-education-field-notes.webp",
+    "folder": "blog",
+    "size": "80x53",
+    "section": "Related post thumbnail",
+    "prompt": "Related story thumbnail for education field notes",
+    "alt_text": "Education field notes thumbnail",
+    "laravel_asset_path": "assets/demo-images/blog/rel-post-education-field-notes.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "rel-post-impact-reporting.webp",
+    "folder": "blog",
+    "size": "80x53",
+    "section": "Related post thumbnail",
+    "prompt": "Related story thumbnail for transparent impact reporting",
+    "alt_text": "Impact reporting thumbnail",
+    "laravel_asset_path": "assets/demo-images/blog/rel-post-impact-reporting.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "rel-post-volunteer-outreach.webp",
+    "folder": "blog",
+    "size": "80x53",
+    "section": "Related post thumbnail",
+    "prompt": "Related story thumbnail for volunteer outreach supplies",
+    "alt_text": "Volunteer outreach thumbnail",
+    "laravel_asset_path": "assets/demo-images/blog/rel-post-volunteer-outreach.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "comment-supporter-1.webp",
+    "folder": "testimonials",
+    "size": "899x899",
+    "section": "Blog comment avatar",
+    "prompt": "Square avatar derived from an AI-generated Nigerian NGO supporter portrait",
+    "alt_text": "Community supporter portrait",
+    "laravel_asset_path": "assets/demo-images/testimonials/comment-supporter-1.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "comment-supporter-2.webp",
+    "folder": "testimonials",
+    "size": "899x899",
+    "section": "Blog comment avatar",
+    "prompt": "Square avatar derived from an AI-generated Nigerian NGO supporter portrait",
+    "alt_text": "Community supporter portrait",
+    "laravel_asset_path": "assets/demo-images/testimonials/comment-supporter-2.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "comment-supporter-3.webp",
+    "folder": "testimonials",
+    "size": "899x899",
+    "section": "Blog comment avatar",
+    "prompt": "Square avatar derived from an AI-generated Nigerian NGO supporter portrait",
+    "alt_text": "Community supporter portrait",
+    "laravel_asset_path": "assets/demo-images/testimonials/comment-supporter-3.webp",
+    "source": "AI-generated"
+  },
+  {
+    "filename": "comment-supporter-4.webp",
+    "folder": "testimonials",
+    "size": "899x899",
+    "section": "Blog comment avatar",
+    "prompt": "Square avatar derived from an AI-generated Nigerian NGO supporter portrait",
+    "alt_text": "Community supporter portrait",
+    "laravel_asset_path": "assets/demo-images/testimonials/comment-supporter-4.webp",
+    "source": "AI-generated"
+  }
+]
