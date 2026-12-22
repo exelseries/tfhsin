@@ -13,7 +13,7 @@ jobs:
   build-and-deploy:
     name: Build Laravel & Sync to cPanel
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
 
     steps:
       - name: Check out repository
@@ -41,60 +41,41 @@ jobs:
           rm -f .env
           rm -f bootstrap/cache/*.php
           touch bootstrap/cache/.keep storage/logs/.keep storage/framework/sessions/.keep storage/framework/views/.keep storage/framework/cache/data/.keep storage/app/public/.keep
+          zip -qr vendor.zip vendor
 
       - name: Install NPM dependencies and build Vite assets
         run: |
           npm ci
           npm run build
 
-      - name: Install lftp for fast parallel FTPS sync
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-
-      - name: Sync application to cPanel via parallel FTPS
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
-          set cmd:fail-exit yes
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate no
-          set ftp:passive-mode true
-          set net:timeout 30
-          set net:max-retries 3
-          set net:reconnect-interval-base 5
-
-          # 1. Sync app code, views, and built assets (always updates changed files)
-          mirror --reverse --parallel=6 --verbose=0 \
-            --exclude ^\.git/ \
-            --exclude ^\.github/ \
-            --exclude ^\.gitignore$ \
-            --exclude ^\.gitattributes$ \
-            --exclude ^node_modules/ \
-            --exclude ^vendor/ \
-            --exclude ^tests/ \
-            --exclude ^docs/ \
-            --exclude ^\.env \
-            --exclude ^storage/app/public/ \
-            --exclude ^storage/logs/ \
-            --exclude ^storage/framework/sessions/ \
-            --exclude ^storage/framework/cache/ \
-            --exclude ^storage/framework/views/ \
-            --exclude ^bootstrap/cache/.*\.php$ \
-            --exclude ^database/.*\.sqlite \
-            --exclude ^public/storage$ \
-            --exclude \.zip$ \
-            ./ ./
-
-          # 2. Ensure empty runtime dirs exist without touching live uploads/logs
-          mkdir -p -f bootstrap/cache storage/app/public storage/logs storage/framework/sessions storage/framework/cache/data storage/framework/views
-
-          # 3. Sync vendor/ using size-only resume (skips already-uploaded vendor files!)
-          mkdir -p -f vendor
-          mirror --reverse --ignore-time --only-newer --parallel=6 --verbose=0 \
-            ./vendor ./vendor
-
-          bye
-          EOF
+      - name: Sync application + vendor.zip to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            node_modules/**
+            vendor/**
+            tests/**
+            docs/**
+            .env
+            .env.*
+            storage/app/public/*
+            !storage/app/public/.keep
+            storage/logs/*.log
+            storage/framework/sessions/*
+            !storage/framework/sessions/.keep
+            storage/framework/cache/data/*
+            !storage/framework/cache/data/.keep
+            storage/framework/views/*.php
+            bootstrap/cache/*.php
+            database/*.sqlite*
+            public/storage
+            1.zip
