@@ -64,8 +64,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('subject');
             $table->string('preview_text')->nullable();
-            $table->string('from_name')->default('X-NGO Foundation');
-            $table->string('from_email')->default('info@xngo.org.ng');
+            $table->string('from_name')->default('THSIN');
+            $table->string('from_email')->default('info@tfhsin.org');
             $table->string('reply_to')->nullable();
             $table->string('status')->default('draft');
             $table->string('audience_type')->default('all');

@@ -2063,25 +2063,3 @@ span.date{
     background-color: #0F5132;
     color: #fff;
 }
-
-.x-ngo-logo{
-    display: inline-block;
-    color: #0F5132;
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: 0;
-    padding: 7px 0;
-}
-.x-ngo-logo:hover,
-.x-ngo-logo:focus{
-    color: #198754;
-    text-decoration: none;
-}
-.x-ngo-footer-logo{
-    color: #fff;
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0 0 20px;
-}

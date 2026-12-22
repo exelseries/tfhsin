@@ -79,7 +79,7 @@ a:hover, a:focus { color: var(--thsin-forest); }
 
 /* Page header: maintenance-page gradient, no demo banner image */
 .pager-header { background: var(--thsin-gradient); }
-.pager-header h1, .pager-header h2 { color: #fff; }
+.pager-header h1, .pager-header h2 { color: #fff; font-size: 42px; }
 .pager-header p { color: var(--thsin-sage); }
 .pager-header .breadcrumb li, .pager-header .breadcrumb a { color: var(--thsin-sage); }
 .pager-header .breadcrumb .active { color: var(--thsin-gold-light); }
@@ -151,3 +151,10 @@ a:hover, a:focus { color: var(--thsin-forest); }
 .form-control:focus { border-color: var(--thsin-green); box-shadow: 0 0 0 3px rgba(25, 135, 84, .2); }
 .spinner { border-top-color: var(--thsin-gold); }
 ::selection { background: var(--thsin-forest); color: #fff; }
+
+/* Keep 8-item nav + Partner button on one row at desktop widths */
+@media (min-width: 992px) {
+    .bottom-header .nav-menu { white-space: nowrap; }
+    .bottom-header .nav-menu > li > a { padding-left: 8px; padding-right: 8px; }
+    .bottom-header .default-btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+}

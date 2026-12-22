@@ -23,7 +23,7 @@ class CausesTable
                 TextColumn::make('slug')
                     ->searchable(),
                 ImageColumn::make('image_path')
-                    ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path)),,,,
+                    ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path)),
                 TextColumn::make('status')
                     ->searchable(),
                 IconColumn::make('is_featured')

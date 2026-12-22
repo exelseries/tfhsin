@@ -24,7 +24,7 @@ class CauseInfolist
                     ->columnSpanFull(),
                 ImageEntry::make('image_path')
                     ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path))
-                    ->placeholder('-'),,,,
+                    ->placeholder('-'),
                 TextEntry::make('status'),
                 IconEntry::make('is_featured')
                     ->boolean(),

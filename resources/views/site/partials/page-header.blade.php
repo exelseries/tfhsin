@@ -1,7 +1,7 @@
 <section class="pager-header padding">
     <div class="container">
         <div class="page-content text-center">
-            <h2>{{ $heading ?? $pageTitle ?? 'THSIN' }}</h2>
+            <h1>{{ $heading ?? $pageTitle ?? 'THSIN' }}</h1>
             @if(!empty($subheading))
                 <p>{{ $subheading }}</p>
             @endif
