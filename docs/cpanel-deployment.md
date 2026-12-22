@@ -1,14 +1,14 @@
 # cPanel Deployment & First-Time Setup Guide (`tfhsin.org`)
 
-GitHub Actions (`.github/workflows/deploy-cpanel.yml`) automatically installs Composer production dependencies, compiles Vite assets, and syncs the app via FTPS to `/home/tfhsinor/tfhsin_app` on every push to `main`.
+GitHub Actions (`.github/workflows/deploy-cpanel.yml`) automatically installs Composer production dependencies, compiles Vite assets, uploads `release.zip` via cPanel HTTPS API (port 2083), and auto-extracts directly into `/home/tfhsinor/staging.tfhsin.org` on every push to `main`.
 
-> **Protected on cPanel:** `.env`, `storage/app/public/` (uploaded blog photos & PDFs), logs, sessions, and `public/storage` are **excluded** from FTPS sync so live config and staff uploads are never overwritten.
+> **Protected on cPanel:** `.env`, `storage/app/public/` (uploaded blog photos & PDFs), logs, sessions, and `public/storage` are **excluded** from `release.zip` so live config and staff uploads are never overwritten.
 
 ---
 
 ## One-Time Production `.env` Setup (in cPanel File Manager)
 
-1. Open **cPanel → File Manager** and navigate to `/home/tfhsinor/tfhsin_app`.
+1. Open **cPanel → File Manager** and navigate to `/home/tfhsinor/staging.tfhsin.org`.
 2. Create a file named `.env` (make sure **"Show Hidden Files (dotfiles)"** is enabled in File Manager Settings).
 3. Paste the template below and fill in your real MySQL credentials (from **Database Wizard**) and an `APP_KEY`:
 
@@ -64,11 +64,11 @@ Since shared cPanel has no web Terminal icon, use **cPanel → Advanced → Cron
 
 1. Under **Add New Cron Job**, pick **Once Per Minute (`* * * * *`)** temporarily, and paste this command:
    ```bash
-   /usr/local/bin/php /home/tfhsinor/tfhsin_app/artisan key:generate --force && /usr/local/bin/php /home/tfhsinor/tfhsin_app/artisan migrate --seed --force && /usr/local/bin/php /home/tfhsinor/tfhsin_app/artisan storage:link && /usr/local/bin/php /home/tfhsinor/tfhsin_app/artisan optimize
+   /usr/local/bin/php /home/tfhsinor/staging.tfhsin.org/artisan key:generate --force && /usr/local/bin/php /home/tfhsinor/staging.tfhsin.org/artisan migrate --seed --force && /usr/local/bin/php /home/tfhsinor/staging.tfhsin.org/artisan storage:link && /usr/local/bin/php /home/tfhsinor/staging.tfhsin.org/artisan optimize
    ```
-   *(If your host uses CloudLinux alt-php 8.2/8.3, replace `/usr/local/bin/php` with `/opt/alt/php82/usr/bin/php` or `/opt/alt/php83/usr/bin/php`.)*
+   *(If your host uses CloudLinux alt-php 8.3, replace `/usr/local/bin/php` with `/opt/alt/php83/usr/bin/php`.)*
 2. Wait **1 minute** for it to execute, verify your site loads, and **immediately delete that one-time Cron Job**.
 3. *(Optional ongoing scheduler)* Add a standard Laravel scheduler cron job (`* * * * *`):
    ```bash
-   /usr/local/bin/php /home/tfhsinor/tfhsin_app/artisan schedule:run >> /dev/null 2>&1
+   /usr/local/bin/php /home/tfhsinor/staging.tfhsin.org/artisan schedule:run >> /dev/null 2>&1
    ```
