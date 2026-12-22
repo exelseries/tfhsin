@@ -53,7 +53,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Package Laravel app & public_html archives
+      - name: Package Laravel app, public_html, and photo archives (chunked for cPanel limits)
         run: |
           zip -qr /tmp/release.zip . \
             -x ".git/*" ".git" ".github/*" ".gitignore" ".gitattributes" \
@@ -64,11 +64,13 @@ jobs:
             -x "bootstrap/cache/*.php" \
             -x "database/*.sqlite*" \
             -x "public/storage" \
+            -x "public/images/thsin/program-pictures/*" \
+            -x "public/images/thsin/asw2-training/*" \
             -x "*.zip"
 
           rm -rf /tmp/public_html_pkg
           cp -a public /tmp/public_html_pkg
-          rm -f /tmp/public_html_pkg/storage
+          rm -rf /tmp/public_html_pkg/storage /tmp/public_html_pkg/images/thsin/program-pictures /tmp/public_html_pkg/images/thsin/asw2-training
           cat > /tmp/public_html_pkg/index.php <<'PHP'
           <?php
 
@@ -92,7 +94,9 @@ jobs:
           PHP
 
           (cd /tmp/public_html_pkg && zip -qr /tmp/public_html.zip .)
-          ls -lh /tmp/release.zip /tmp/public_html.zip
+          (cd public/images/thsin && zip -qr /tmp/program-pictures.zip program-pictures)
+          (cd public/images/thsin && zip -qr /tmp/asw2-training.zip asw2-training)
+          ls -lh /tmp/release.zip /tmp/public_html.zip /tmp/program-pictures.zip /tmp/asw2-training.zip
 
       - name: Upload & auto-extract app + public_html on cPanel (HTTPS port 2083)
         env:
@@ -164,7 +168,13 @@ jobs:
           # 2. Deploy public assets & Laravel front controller into public_html (tfhsin.org)
           deploy_zip "/tmp/public_html.zip" "public_html.zip" "${CPANEL_PUBLIC_HTML}"
 
-          # 3. Remove legacy maintenance index.html from public_html so index.php serves live
+          # 3. Sync large photo archives in smaller chunks (avoids cPanel single-upload limits)
+          deploy_zip "/tmp/program-pictures.zip" "program-pictures.zip" "${CPANEL_APP_DIR}/public/images/thsin"
+          deploy_zip "/tmp/asw2-training.zip" "asw2-training.zip" "${CPANEL_APP_DIR}/public/images/thsin"
+          deploy_zip "/tmp/program-pictures.zip" "program-pictures.zip" "${CPANEL_PUBLIC_HTML}/images/thsin"
+          deploy_zip "/tmp/asw2-training.zip" "asw2-training.zip" "${CPANEL_PUBLIC_HTML}/images/thsin"
+
+          # 4. Remove legacy maintenance index.html from public_html so index.php serves live
           curl -sSk --max-time 60 \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \

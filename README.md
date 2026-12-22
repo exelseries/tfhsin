@@ -15,12 +15,12 @@ Official Laravel + Filament web portal and NGO content management system for **T
 
 ## THSIN Knowledge Base (`docs/`)
 
-> **Building with Muse or Collaborating?** Start with **[`docs/MUSE_BUILD_BRIEF.md`](docs/MUSE_BUILD_BRIEF.md)** — it indexes all **11 extracted offline reports** (`docs/source-reports/`), all **80 real web-optimized THSIN photos** (`public/images/thsin/` + [`docs/media-catalog.md`](docs/media-catalog.md)), the official logo (`/images/thsin/logo.png`), and the complete THSIN rebranding checklist.
+> **Building with Muse or Collaborating?** Start with **[`docs/MUSE_BUILD_BRIEF.md`](docs/MUSE_BUILD_BRIEF.md)** — it indexes all **11 extracted offline reports** (`docs/source-reports/`), all **629 real web-optimized THSIN photos** (`public/images/thsin/` + [`docs/media-catalog.md`](docs/media-catalog.md)), the official logo (`/images/thsin/logo.png`), and the complete THSIN rebranding checklist.
 
 All verified NGO facts, statistics, thematic areas, partnerships, and stories are stored in Markdown inside [`docs/`](docs/) for developers and AI assistants:
 
 1. **[`docs/MUSE_BUILD_BRIEF.md`](docs/MUSE_BUILD_BRIEF.md)** — Master build & rebranding blueprint for Muse and developers.
-2. **[`docs/media-catalog.md`](docs/media-catalog.md)** — Full catalog of all **80 real THSIN photos** in `public/images/thsin/` with captions and source reports.
+2. **[`docs/media-catalog.md`](docs/media-catalog.md)** — Full catalog of all **629 real THSIN photos** in `public/images/thsin/` with captions and source reports.
 3. **[`docs/source-reports/`](docs/source-reports/)** — Complete extracted Markdown text of all 11 offline Word & PDF reports (2014–2024).
 4. **[`docs/content-architecture.md`](docs/content-architecture.md)** — Organizational overview (RC 66993), Enugu head office, leadership & organogram, all **5 Thematic Areas**, impact metrics, and website photo slot mapping (`IMG-2A`–`IMG-5C`).
 5. **[`docs/projects-and-impact.md`](docs/projects-and-impact.md)** — Complete 2014–2024 funded project track record (USAID, US CDC, UNICEF, CCFN, CRS, Save the Children, CCCRN), headline impact counters, and partner/university lists.

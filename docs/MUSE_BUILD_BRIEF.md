@@ -37,6 +37,8 @@ Every offline `.docx` and `.pdf` report has been converted to searchable Markdow
   - `access-ovc-q2-fy24/` — Education re-enrolment, IGA enterprise monitoring, health & viral load support
   - `training-18-states-2024/` — Plenary lectures, group role-plays, and graduation certificates across 18 states
   - `borno-stresw2-advocacy/` — UNICEF STRES-W2 stakeholders forum & government/university advocacy meetings
+  - `program-pictures/` — Full THSI Program Pictures archive (web-optimized JPEGs)
+  - `asw2-training/` — Full ASW 2 Training Pictures archive (web-optimized JPEGs)
 
 ---
 
