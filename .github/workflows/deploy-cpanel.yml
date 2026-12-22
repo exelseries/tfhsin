@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up PHP 8.3 (matches composer.lock and cPanel PHP 8.3)
         uses: shivammathur/setup-php@v2
@@ -27,18 +27,20 @@ jobs:
           coverage: none
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
 
-      - name: Install Composer production dependencies
+      - name: Prepare Laravel runtime directories & install Composer dependencies
         run: |
+          mkdir -p bootstrap/cache storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/testing storage/framework/views storage/logs
           cp .env.example .env
           composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
           php artisan filament:assets || true
           rm -f .env
           rm -f bootstrap/cache/*.php
+          touch bootstrap/cache/.keep storage/logs/.keep storage/framework/sessions/.keep storage/framework/views/.keep storage/framework/cache/data/.keep storage/app/public/.keep
 
       - name: Install NPM dependencies and build Vite assets
         run: |
@@ -63,11 +65,14 @@ jobs:
             docs/**
             .env
             .env.*
-            storage/app/public/**
-            storage/logs/**
-            storage/framework/sessions/**
-            storage/framework/cache/**
-            storage/framework/views/**
+            storage/app/public/*
+            !storage/app/public/.keep
+            storage/logs/*.log
+            storage/framework/sessions/*
+            !storage/framework/sessions/.keep
+            storage/framework/cache/data/*
+            !storage/framework/cache/data/.keep
+            storage/framework/views/*.php
             bootstrap/cache/*.php
             database/*.sqlite*
             public/storage
