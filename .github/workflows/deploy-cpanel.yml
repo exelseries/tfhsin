@@ -1,0 +1,74 @@
+name: Deploy to cPanel (FTPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build Laravel & Sync to cPanel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.2 (compatible with cPanel PHP 8.2/8.3/8.4)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, intl, pdo_mysql, zip, fileinfo, gd, bcmath
+          coverage: none
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Composer production dependencies
+        run: |
+          cp .env.example .env
+          composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+          php artisan filament:assets || true
+          rm -f .env
+          rm -f bootstrap/cache/*.php
+
+      - name: Install NPM dependencies and build Vite assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync application to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            node_modules/**
+            tests/**
+            docs/**
+            .env
+            .env.*
+            storage/app/public/**
+            storage/logs/**
+            storage/framework/sessions/**
+            storage/framework/cache/**
+            storage/framework/views/**
+            bootstrap/cache/*.php
+            database/*.sqlite*
+            public/storage
+            *.zip
