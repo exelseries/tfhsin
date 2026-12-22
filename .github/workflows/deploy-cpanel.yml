@@ -12,11 +12,12 @@ concurrency:
 env:
   CPANEL_HOST: "51.89.7.45"
   CPANEL_USER: "tfhsinor"
-  CPANEL_TARGET_DIR: "/home/tfhsinor/staging.tfhsin.org"
+  CPANEL_APP_DIR: "/home/tfhsinor/staging.tfhsin.org"
+  CPANEL_PUBLIC_HTML: "/home/tfhsinor/public_html"
 
 jobs:
   build-and-deploy:
-    name: Build Laravel & Deploy via cPanel HTTPS API
+    name: Build Laravel & Deploy Live to tfhsin.org
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -52,7 +53,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Package production release archive
+      - name: Package Laravel app & public_html archives
         run: |
           zip -qr /tmp/release.zip . \
             -x ".git/*" ".git" ".github/*" ".gitignore" ".gitattributes" \
@@ -64,45 +65,79 @@ jobs:
             -x "database/*.sqlite*" \
             -x "public/storage" \
             -x "*.zip"
-          ls -lh /tmp/release.zip
 
-      - name: Upload & auto-extract release on cPanel (HTTPS port 2083)
+          rm -rf /tmp/public_html_pkg
+          cp -a public /tmp/public_html_pkg
+          rm -f /tmp/public_html_pkg/storage
+          cat > /tmp/public_html_pkg/index.php <<'PHP'
+          <?php
+
+          use Illuminate\Foundation\Application;
+          use Illuminate\Http\Request;
+
+          define('LARAVEL_START', microtime(true));
+
+          $appBase = __DIR__.'/../staging.tfhsin.org';
+
+          if (file_exists($maintenance = $appBase.'/storage/framework/maintenance.php')) {
+              require $maintenance;
+          }
+
+          require $appBase.'/vendor/autoload.php';
+
+          /** @var Application $app */
+          $app = require_once $appBase.'/bootstrap/app.php';
+
+          $app->handleRequest(Request::capture());
+          PHP
+
+          (cd /tmp/public_html_pkg && zip -qr /tmp/public_html.zip .)
+          ls -lh /tmp/release.zip /tmp/public_html.zip
+
+      - name: Upload & auto-extract app + public_html on cPanel (HTTPS port 2083)
         env:
           CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
         run: |
           set -euo pipefail
 
-          echo "1. Uploading release.zip to ${CPANEL_TARGET_DIR} via cPanel UAPI..."
-          UPLOAD_RESP=$(curl -sSk --max-time 300 \
-            -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
-            -F "dir=${CPANEL_TARGET_DIR}" \
-            -F "overwrite=1" \
-            -F "file-1=@/tmp/release.zip" \
-            "https://${CPANEL_HOST}:2083/execute/Fileman/upload_files")
+          deploy_zip() {
+            local zip_file="$1"
+            local zip_name="$2"
+            local target_dir="$3"
 
-          echo "$UPLOAD_RESP"
-          python3 -c '
+            echo "Uploading ${zip_name} to ${target_dir}..."
+            curl -sSk --max-time 300 \
+              -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
+              -F "dir=${target_dir}" \
+              -F "overwrite=1" \
+              -F "file-1=@${zip_file}" \
+              -o /tmp/upload.json \
+              "https://${CPANEL_HOST}:2083/execute/Fileman/upload_files"
+
+            python3 -c '
           import json, sys
-          d = json.loads(sys.argv[1])
+          with open("/tmp/upload.json") as f:
+              d = json.load(f)
           if d.get("status") != 1 or d.get("errors"):
               sys.exit("Upload failed: " + str(d))
-          ' "$UPLOAD_RESP"
+          print("Upload succeeded!")
+          '
 
-          echo "2. Extracting release.zip on cPanel server..."
-          curl -sSk --max-time 300 \
-            -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
-            --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
-            --data-urlencode "cpanel_jsonapi_apiversion=2" \
-            --data-urlencode "cpanel_jsonapi_module=Fileman" \
-            --data-urlencode "cpanel_jsonapi_func=fileop" \
-            --data-urlencode "op=extract" \
-            --data-urlencode "sourcefiles=${CPANEL_TARGET_DIR}/release.zip" \
-            --data-urlencode "destfiles=${CPANEL_TARGET_DIR}" \
-            --data-urlencode "doubledecode=0" \
-            -o /tmp/extract.json \
-            "https://${CPANEL_HOST}:2083/json-api/cpanel"
+            echo "Extracting ${zip_name} inside ${target_dir}..."
+            curl -sSk --max-time 300 \
+              -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
+              --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
+              --data-urlencode "cpanel_jsonapi_apiversion=2" \
+              --data-urlencode "cpanel_jsonapi_module=Fileman" \
+              --data-urlencode "cpanel_jsonapi_func=fileop" \
+              --data-urlencode "op=extract" \
+              --data-urlencode "sourcefiles=${target_dir}/${zip_name}" \
+              --data-urlencode "destfiles=${target_dir}" \
+              --data-urlencode "doubledecode=0" \
+              -o /tmp/extract.json \
+              "https://${CPANEL_HOST}:2083/json-api/cpanel"
 
-          python3 -c '
+            python3 -c '
           import json, sys
           with open("/tmp/extract.json") as f:
               d = json.load(f)
@@ -112,7 +147,24 @@ jobs:
           print("Extract succeeded! result:", res.get("data", [{}])[0].get("result"))
           '
 
-          echo "3. Removing temporary release.zip from server..."
+            curl -sSk --max-time 60 \
+              -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
+              --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
+              --data-urlencode "cpanel_jsonapi_apiversion=2" \
+              --data-urlencode "cpanel_jsonapi_module=Fileman" \
+              --data-urlencode "cpanel_jsonapi_func=fileop" \
+              --data-urlencode "op=unlink" \
+              --data-urlencode "sourcefiles=${target_dir}/${zip_name}" \
+              "https://${CPANEL_HOST}:2083/json-api/cpanel" > /dev/null
+          }
+
+          # 1. Deploy Laravel backend & vendor outside public_html
+          deploy_zip "/tmp/release.zip" "release.zip" "${CPANEL_APP_DIR}"
+
+          # 2. Deploy public assets & Laravel front controller into public_html (tfhsin.org)
+          deploy_zip "/tmp/public_html.zip" "public_html.zip" "${CPANEL_PUBLIC_HTML}"
+
+          # 3. Remove legacy maintenance index.html from public_html so index.php serves live
           curl -sSk --max-time 60 \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --data-urlencode "cpanel_jsonapi_user=${CPANEL_USER}" \
@@ -120,7 +172,7 @@ jobs:
             --data-urlencode "cpanel_jsonapi_module=Fileman" \
             --data-urlencode "cpanel_jsonapi_func=fileop" \
             --data-urlencode "op=unlink" \
-            --data-urlencode "sourcefiles=${CPANEL_TARGET_DIR}/release.zip" \
-            "https://${CPANEL_HOST}:2083/json-api/cpanel" > /dev/null
+            --data-urlencode "sourcefiles=${CPANEL_PUBLIC_HTML}/index.html" \
+            "https://${CPANEL_HOST}:2083/json-api/cpanel" > /dev/null || true
 
-          echo "Deploy complete!"
+          echo "Live deploy to tfhsin.org complete!"
