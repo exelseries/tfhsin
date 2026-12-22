@@ -33,10 +33,12 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('3rem')
             ->favicon(asset('images/thsin/logo.png'))
             ->colors([
-                // Logo-derived palette: navy/indigo, green, sky blue. No yellow/amber/gold.
-                'primary' => Color::hex('#1b365d'),
-                'success' => Color::hex('#009444'),
-                'info' => Color::hex('#0096d6'),
+                // Palette matching the live tfhsin.org maintenance page:
+                // deep forest green, mint highlights, gold accent.
+                'primary' => Color::hex('#0F5132'),
+                'success' => Color::hex('#198754'),
+                'info' => Color::hex('#72B994'),
+                'warning' => Color::hex('#E5A823'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

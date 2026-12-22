@@ -42,7 +42,7 @@
                     <dt>Status</dt><dd>{{ ucfirst($project->status) }}</dd>
                 </dl>
                 <a href="{{ url('/projects') }}" class="default-btn mt-20">All Projects</a>
-                <a href="{{ url('/contact') }}" class="default-btn thsin-btn-sky mt-20">Partner With Us</a>
+                <a href="{{ url('/contact') }}" class="default-btn thsin-btn-gold mt-20">Partner With Us</a>
             </div>
         </div>
     </div>

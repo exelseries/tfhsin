@@ -7,7 +7,7 @@
         <h2>Page Not Found</h2>
         <p>The page you were looking for could not be found.</p>
         <a href="{{ url('/') }}" class="default-btn">Back to Home</a>
-        <a href="{{ url('/projects') }}" class="default-btn thsin-btn-sky">Our Projects</a>
+        <a href="{{ url('/projects') }}" class="default-btn thsin-btn-gold">Our Projects</a>
     </div>
 </section>
 @include('site.partials.footer')

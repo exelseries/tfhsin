@@ -27,7 +27,7 @@
                 </div>
                 <div class="col-md-12">
                     <button class="default-btn" type="submit">Subscribe</button>
-                    <a class="default-btn thsin-btn-sky" href="{{ url('/') }}">Back Home</a>
+                    <a class="default-btn thsin-btn-gold" href="{{ url('/') }}">Back Home</a>
                 </div>
             </div>
         </form>

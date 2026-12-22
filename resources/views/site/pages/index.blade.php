@@ -22,7 +22,7 @@
                         <h1>{{ $slide->heading }}</h1>
                         <p>{!! nl2br(e($slide->body)) !!}</p>
                         <a href="{{ $slide->linkUrl('/projects') }}" class="default-btn">{{ $slide->button_label ?? 'Our Projects' }}</a>
-                        <a href="{{ url($slide->contentValue('secondary_button_url', '/about')) }}" class="default-btn thsin-btn-sky">{{ $slide->contentValue('secondary_button_label', 'About THSIN') }}</a>
+                        <a href="{{ url($slide->contentValue('secondary_button_url', '/about')) }}" class="default-btn thsin-btn-gold">{{ $slide->contentValue('secondary_button_label', 'About THSIN') }}</a>
                     </div>
                 </div></div></div>
             </div>
@@ -34,7 +34,7 @@
                         <h1>Strengthening Health &amp; Social Services in Nigeria</h1>
                         <p>THSIN supports vulnerable children and their families through community-level social work, health linkage, protection, education and household economic strengthening.</p>
                         <a href="{{ url('/projects') }}" class="default-btn">Our Projects</a>
-                        <a href="{{ url('/about') }}" class="default-btn thsin-btn-sky">About THSIN</a>
+                        <a href="{{ url('/about') }}" class="default-btn thsin-btn-gold">About THSIN</a>
                     </div>
                 </div></div></div>
             </div>
