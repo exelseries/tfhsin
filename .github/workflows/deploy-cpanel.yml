@@ -19,11 +19,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up PHP 8.2 (compatible with cPanel PHP 8.2/8.3/8.4)
+      - name: Set up PHP 8.3 (matches composer.lock and cPanel PHP 8.3)
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
-          extensions: mbstring, intl, pdo_mysql, zip, fileinfo, gd, bcmath
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_mysql, zip, fileinfo, gd, bcmath, dom, xml, xmlreader, xmlwriter
           coverage: none
 
       - name: Set up Node.js 22
