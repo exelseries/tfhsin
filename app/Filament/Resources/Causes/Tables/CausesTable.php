@@ -23,15 +23,7 @@ class CausesTable
                 TextColumn::make('slug')
                     ->searchable(),
                 ImageColumn::make('image_path')
-                    ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path)),
-                TextColumn::make('goal_amount')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('raised_amount')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('currency')
-                    ->searchable(),
+                    ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path)),,,,
                 TextColumn::make('status')
                     ->searchable(),
                 IconColumn::make('is_featured')

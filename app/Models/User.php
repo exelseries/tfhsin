@@ -51,6 +51,9 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->email === 'admin@xngo.test' || str_ends_with($this->email, '@xngo.org.ng');
+        // Legacy demo-admin domain kept until a THSIN admin account is confirmed,
+        // so existing staff are not locked out of /admin after deployment.
+        return str_ends_with($this->email, '@tfhsin.org')
+            || $this->email === 'admin@xngo.test';
     }
 }

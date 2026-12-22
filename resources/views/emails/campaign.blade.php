@@ -28,12 +28,12 @@
 
                             @if($campaign->button_label && $campaign->clickUrl($recipient->tracking_token))
                             <p style="margin:28px 0;">
-                                <a href="{{ $campaign->clickUrl($recipient->tracking_token) }}" style="display:inline-block;background:#f8b864;color:#111827;text-decoration:none;padding:13px 22px;border-radius:4px;font-weight:bold;">{{ $campaign->button_label }}</a>
+                                <a href="{{ $campaign->clickUrl($recipient->tracking_token) }}" style="display:inline-block;background:#009444;color:#ffffff;text-decoration:none;padding:13px 22px;border-radius:4px;font-weight:bold;">{{ $campaign->button_label }}</a>
                             </p>
                             @endif
 
                             <p style="margin:28px 0 0;color:#6b7280;font-size:13px;line-height:1.6;">
-                                You are receiving this because you subscribed to X-NGO updates.
+                                You are receiving this because you subscribed to THSIN updates.
                                 <a href="{{ route('newsletter.unsubscribe', $recipient->subscriber?->unsubscribe_token ?? $recipient->tracking_token) }}" style="color:#6b7280;">Unsubscribe</a>
                             </p>
                         </td>

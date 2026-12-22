@@ -22,6 +22,10 @@ class EventResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Events';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Website';
+
     public static function form(Schema $schema): Schema
     {
         return EventForm::configure($schema);

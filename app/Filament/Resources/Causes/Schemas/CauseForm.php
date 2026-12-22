@@ -17,36 +17,21 @@ class CauseForm
         return $schema
             ->components([
                 TextInput::make('title')
+                    ->label('Thematic Area Title')
                     ->required()
                     ->maxLength(255),
                 TextInput::make('slug')
                     ->required()
-                    ->helperText('Use lowercase words separated by hyphens, e.g. clean-water-project.'),
+                    ->helperText('Use lowercase words separated by hyphens, e.g. nutrition-and-health.'),
                 Textarea::make('excerpt')
                     ->columnSpanFull(),
                 Textarea::make('body')
+                    ->label('Full Description & Key Interventions')
                     ->columnSpanFull(),
                 FileUpload::make('image_path')
                     ->image()
                     ->directory('causes')
                     ->visibility('public'),
-                TextInput::make('goal_amount')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                TextInput::make('raised_amount')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                Select::make('currency')
-                    ->options([
-                        'NGN' => 'NGN - Nigerian Naira',
-                        'USD' => 'USD - US Dollar',
-                        'GBP' => 'GBP - British Pound',
-                        'EUR' => 'EUR - Euro',
-                    ])
-                    ->required()
-                    ->default('NGN'),
                 Select::make('status')
                     ->options([
                         'active' => 'Active',

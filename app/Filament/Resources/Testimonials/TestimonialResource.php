@@ -22,6 +22,10 @@ class TestimonialResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Stories & Testimonials';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Website';
+
     public static function form(Schema $schema): Schema
     {
         return TestimonialForm::configure($schema);

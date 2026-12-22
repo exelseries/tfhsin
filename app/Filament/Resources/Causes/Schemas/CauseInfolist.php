@@ -24,12 +24,7 @@ class CauseInfolist
                     ->columnSpanFull(),
                 ImageEntry::make('image_path')
                     ->getStateUsing(fn ($record): ?string => Media::optionalUrl($record->image_path))
-                    ->placeholder('-'),
-                TextEntry::make('goal_amount')
-                    ->numeric(),
-                TextEntry::make('raised_amount')
-                    ->numeric(),
-                TextEntry::make('currency'),
+                    ->placeholder('-'),,,,
                 TextEntry::make('status'),
                 IconEntry::make('is_featured')
                     ->boolean(),

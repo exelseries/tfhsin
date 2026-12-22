@@ -22,6 +22,14 @@ class CauseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Thematic Areas (What We Do)';
+
+    protected static ?string $modelLabel = 'Thematic Area';
+
+    protected static ?string $pluralModelLabel = 'Thematic Areas';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Website';
+
     public static function form(Schema $schema): Schema
     {
         return CauseForm::configure($schema);

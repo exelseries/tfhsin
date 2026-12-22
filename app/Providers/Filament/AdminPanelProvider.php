@@ -28,8 +28,15 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('THSIN')
+            ->brandLogo(asset('images/thsin/logo.png'))
+            ->brandLogoHeight('3rem')
+            ->favicon(asset('images/thsin/logo.png'))
             ->colors([
-                'primary' => Color::Amber,
+                // Logo-derived palette: navy/indigo, green, sky blue. No yellow/amber/gold.
+                'primary' => Color::hex('#1b365d'),
+                'success' => Color::hex('#009444'),
+                'info' => Color::hex('#0096d6'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

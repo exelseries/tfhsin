@@ -22,6 +22,10 @@ class CmsPageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Pages';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Website';
+
     public static function form(Schema $schema): Schema
     {
         return CmsPageForm::configure($schema);

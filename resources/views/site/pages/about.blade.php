@@ -1,213 +1,46 @@
-<!doctype html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="">
-        <meta name="author" content="DynamicLayers">
-       
-        <title>{{ $pageTitle ?? ($site['site_name'] ?? config('app.name')) }}</title>
-        
-		<link rel="shortcut icon" type="image/x-icon" href="{{ asset('theme/img/favicon.png') }}">
-
-        <!-- Font Awesome Icons CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/font-awesome.min.css') }}">
-        <!-- Themify Icons CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/themify-icons.css') }}">
-        <!-- Elegant Font Icons CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/elegant-font-icons.css') }}">
-        <!-- Elegant Line Icons CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/elegant-line-icons.css') }}">
-		<!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/bootstrap.min.css') }}">
-		<!-- Venobox CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/venobox/venobox.css') }}">
-		<!-- OWL-Carousel CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/owl.carousel.css') }}">
-        <!-- Slick Nav CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/slicknav.min.css') }}">
-        <!-- Css Animation CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/css-animation.min.css') }}">
-        <!-- Nivo Slider CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/nivo-slider.css') }}">
-		<!-- Main CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/main.css') }}">
-		<!-- Responsive CSS -->
-        <link rel="stylesheet" href="{{ asset('theme/css/responsive.css') }}">
-
-        <script src="{{ asset('theme/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js') }}"></script>
-    </head>
-    <body>
-        <!--[if lt IE 8]>
-            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-        
-        <div class="site-preloader-wrap">
-            <div class="spinner"></div>
-        </div><!-- Preloader -->
-        
-        <header id="header" class="header-section">
-            <div class="top-header">
-                <div class="container">
-                    <div class="top-content-wrap row">
-                        <div class="col-sm-8">
-                            <ul class="left-info">
-                                <li><a href="#"><i class="ti-email"></i>{{ $site['site_email'] ?? 'info@xngo.org.ng' }}</a></li>
-                                <li><a href="#"><i class="ti-mobile"></i>{{ $site['site_phone'] ?? '+234 803 000 1200' }}</a></li>
-                            </ul>
-                        </div>
-                        <div class="col-sm-4 d-none d-md-block">
-                            <ul class="right-info">
-                                @include('site.partials.social-links')
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+@include('site.partials.head')
+@include('site.partials.header')
+@include('site.partials.page-header', ['heading' => 'About Us', 'subheading' => $sections->get('page-header')?->body ?? 'Twinning for Health Support Initiative Nigeria (THSIN), RC 66993'])
+@php
+    $intro = $sections->get('about-intro');
+    $vision = $sections->get('vision');
+    $values = $sections->get('core-values');
+    $structure = $sections->get('structure');
+    $universities = $sections->get('partner-universities');
+@endphp
+<section class="about-section bd-bottom padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 xs-padding">
+                @if($intro?->image_path)<img src="{{ $intro->imageUrl() }}" alt="{{ $intro->heading }}" style="width:100%;border-radius:6px;">@endif
             </div>
-            <div class="bottom-header">
-                <div class="container">
-                    <div class="bottom-content-wrap row">
-                        <div class="col-sm-4">
-                            <div class="site-branding">
-                                <a href="{{ url('/') }}" class="x-ngo-logo">{{ $site['site_name'] ?? 'X-NGO' }}</a>
-                            </div>
-                        </div>
-                       <div class="col-sm-8 text-right">
-                           <ul id="mainmenu" class="nav navbar-nav nav-menu">
-                                @forelse($primaryNavigation as $item)
-                                @php
-                                    $itemPath = trim($item->url, '/');
-                                @endphp
-                                <li class="{{ (($itemPath === '' && request()->path() === '/') || ($itemPath !== '' && request()->is($itemPath))) ? 'active' : '' }}">
-                                    <a href="{{ $item->url === '#' ? '#' : url($item->url) }}" target="{{ $item->target }}">{{ $item->label }}</a>
-                                    @if($item->children->isNotEmpty())
-                                    <ul>
-                                        @foreach($item->children as $child)
-                                        <li><a href="{{ $child->url === '#' ? '#' : url($child->url) }}" target="{{ $child->target }}">{{ $child->label }}</a></li>
-                                        @endforeach
-                                    </ul>
-                                    @endif
-                                </li>
-                                @empty
-                                <li class="active"><a href="{{ url('/') }}">Home</a></li>
-                                <li><a href="{{ url('/about') }}">About</a></li>
-                                <li><a href="{{ url('/causes') }}">Causes</a></li>
-                                <li><a href="{{ url('/events') }}">Events</a></li>
-                                <li><a href="{{ url('/blog') }}">Blog</a></li>
-                                <li><a href="{{ url('/contact') }}">Contact</a></li>
-                                @endforelse
-                            </ul>
-                            <a href="{{ url($site['donate_button_url'] ?? '/causes') }}" class="default-btn">{{ $site['donate_button_label'] ?? 'Donate Now' }}</a>
-                       </div>
-                    </div>
-                </div>
+            <div class="col-md-6 xs-padding">
+                <h2>{{ $intro?->heading ?? 'Who We Are' }}</h2>
+                <span class="heading-border"></span>
+                <p>{!! nl2br(e($intro?->body ?? 'Twinning for Health Support Initiative Nigeria (THSIN) is a registered Nigerian non-profit organisation (RC 66993) founded in February 2014, transitioning from AIHA Nigeria operations begun in Enugu in 2009.')) !!}</p>
+                <h3>{{ $vision?->heading ?? 'Our Vision' }}</h3>
+                <p>{!! nl2br(e($vision?->body ?? 'To collaborate with the Nigerian government to establish a sustainable health and social service system that increases the number and quality of health professionals at the community level.')) !!}</p>
             </div>
-        </header><!-- /Header Section -->
-        
-        <div class="header-height"></div>
-
-        @php
-            $pageHeader = $sections->get('page-header');
-            $aboutIntro = $sections->get('about-intro');
-        @endphp
-        
-        <div class="pager-header">
-            <div class="container">
-                <div class="page-content">
-                    <h2>{{ $pageHeader?->heading ?? 'About Us' }}</h2>
-                    <p>{!! nl2br(e($pageHeader?->body ?? 'Help today because tomorrow you may be the one who needs more helping!')) !!}</p>
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item active">About Us</li>
-                    </ol>
-                </div>
+        </div>
+        <div class="row mt-40">
+            <div class="col-md-4 xs-padding">
+                <h3>{{ $values?->heading ?? 'Core Values' }}</h3>
+                <p>{!! nl2br(e($values?->body ?? "Accountability\nProfessionalism, Teamwork and Excellence\nGender and Diversity\nSocial Justice and Equity")) !!}</p>
             </div>
-        </div><!-- /Page Header -->
-        
-        <section class="about-section bg-grey bd-bottom padding">
-            <div class="container">
-                <div class="row about-wrap">
-                    <div class="col-md-6 xs-padding">
-                        <div class="about-image">
-                            <img src="{{ $aboutIntro?->imageUrl('assets/demo-images/about/about-community-meeting.webp') ?? asset('assets/demo-images/about/about-community-meeting.webp') }}" alt="{{ $aboutIntro?->heading ?? 'NGO team meeting with community leaders' }}">
-                        </div>
-                    </div>
-                    <div class="col-md-6 xs-padding">
-                        <div class="about-content">
-                            <h2>{{ $aboutIntro?->heading ?? 'Community impact with accountable systems.' }}</h2>
-                            <p>{!! nl2br(e($aboutIntro?->body ?? 'X-NGO works with community leaders, volunteers, donors, and public partners to identify priority needs and deliver practical support across Nigeria.')) !!}</p>
-                            <a href="{{ $aboutIntro?->linkUrl('/about') ?? url('/about') }}" class="default-btn">{{ $aboutIntro?->button_label ?? 'More About Us' }}</a>
-                        </div>
-                    </div>
-                </div>
+            <div class="col-md-4 xs-padding">
+                <h3>{{ $structure?->heading ?? 'Our Structure' }}</h3>
+                <p>{!! nl2br(e($structure?->body ?? 'Board of Directors → Executive Director (Justice Ulunta) → Project Manager → departmental leads for Programme, M&E, HR & Admin, Finance/Compliance and Internal Audit, supported by 16 technical staff, 3 non-technical staff, Community Case Managers and volunteers. THSIN is a member of CS-SUNN and AONN.')) !!}</p>
             </div>
-        </section><!-- /About Section -->
-        
-        @include('site.partials.team-cta')
-        
-        @include('site.partials.impact-counters')
-        
-        <div class="sponsor-section bd-bottom">
-            <div class="container">
-                <ul id="sponsor-carousel" class="sponsor-items owl-carousel">
-                    @forelse($sponsors as $sponsor)
-                    <li class="sponsor-item">
-                        <a href="{{ $sponsor->website_url ?: '#' }}" target="{{ $sponsor->website_url ? '_blank' : '_self' }}">
-                            <img src="{{ \App\Support\Media::url($sponsor->logo_path, 'theme/img/sponsor-1.png') }}" alt="{{ $sponsor->name }} logo">
-                        </a>
-                    </li>
-                    @empty
-                    <li class="sponsor-item">
-                        <img src="{{ asset('theme/img/sponsor-1.png') }}" alt="X-NGO partner logo">
-                    </li>
-                    @endforelse
-                </ul>
+            <div class="col-md-4 xs-padding">
+                <h3>{{ $universities?->heading ?? 'Partner Universities' }}</h3>
+                <p>{!! nl2br(e($universities?->body ?? 'THSIN has engaged 14 universities in national social-work curriculum advocacy, alongside the University of Nigeria, Nsukka, Federal School of Social Work Emene, Benue State University and Ramat Polytechnic.')) !!}</p>
             </div>
-        </div><!-- ./Sponsor Section -->
-
-        @include('site.partials.footer-widgets')
-        
-        @include('site.partials.footer-bottom')
-        
-		<a data-scroll href="#header" id="scroll-to-top"><i class="arrow_up"></i></a>
-	
-		<!-- jQuery Lib -->
-		<script src="{{ asset('theme/js/vendor/jquery-1.12.4.min.js') }}"></script>
-		<!-- Bootstrap JS -->
-		<script src="{{ asset('theme/js/vendor/bootstrap.min.js') }}"></script>
-		<!-- Tether JS -->
-		<script src="{{ asset('theme/js/vendor/tether.min.js') }}"></script>
-        <!-- Imagesloaded JS -->
-        <script src="{{ asset('theme/js/vendor/imagesloaded.pkgd.min.js') }}"></script>
-		<!-- OWL-Carousel JS -->
-		<script src="{{ asset('theme/js/vendor/owl.carousel.min.js') }}"></script>
-		<!-- isotope JS -->
-		<script src="{{ asset('theme/js/vendor/jquery.isotope.v3.0.2.js') }}"></script>
-		<!-- Smooth Scroll JS -->
-		<script src="{{ asset('theme/js/vendor/smooth-scroll.min.js') }}"></script>
-		<!-- venobox JS -->
-		<script src="{{ asset('theme/js/vendor/venobox.min.js') }}"></script>
-        <!-- ajaxchimp JS -->
-        <script src="{{ asset('theme/js/vendor/jquery.ajaxchimp.min.js') }}"></script>
-        <!-- Counterup JS -->
-		<script src="{{ asset('theme/js/vendor/jquery.counterup.min.js') }}"></script>
-        <!-- waypoints js -->
-		<script src="{{ asset('theme/js/vendor/jquery.waypoints.v2.0.3.min.js') }}"></script>
-        <!-- Slick Nav JS -->
-        <script src="{{ asset('theme/js/vendor/jquery.slicknav.min.js') }}"></script>
-        <!-- Nivo Slider JS -->
-        <script src="{{ asset('theme/js/vendor/jquery.nivo.slider.pack.js') }}"></script>
-        <!-- Letter Animation JS -->
-		<script src="{{ asset('theme/js/vendor/letteranimation.min.js') }}"></script>
-        <!-- Wow JS -->
-		<script src="{{ asset('theme/js/vendor/wow.min.js') }}"></script>
-		<!-- Contact JS -->
-		<script src="{{ asset('theme/js/contact.js') }}"></script>
-		<!-- Main JS -->
-		<script src="{{ asset('theme/js/main.js') }}"></script>
-
-    </body>
-</html>
+        </div>
+    </div>
+</section>
+@include('site.partials.about-profile-cards')
+@include('site.partials.impact-counters')
+@include('site.partials.team-grid')
+@include('site.partials.partners-strip')
+@include('site.partials.team-cta')
+@include('site.partials.footer')

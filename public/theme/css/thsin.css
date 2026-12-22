@@ -1,0 +1,111 @@
+/* THSIN brand layer — colours sampled from the official logo
+   (public/images/thsin/logo.png): deep navy/indigo, green, sky blue.
+   No yellow/amber/gold. Loaded after main.css. */
+:root {
+    --thsin-navy: #1b365d;
+    --thsin-indigo: #2e3192;
+    --thsin-green: #009444;
+    --thsin-green-dark: #007a38;
+    --thsin-sky: #0096d6;
+    --thsin-light: #eef5fa;
+    --thsin-ink: #22303c;
+}
+
+body { color: var(--thsin-ink); }
+h1, h2, h3, h4, h5, h6 { color: var(--thsin-navy); }
+a { color: var(--thsin-sky); }
+a:hover, a:focus { color: var(--thsin-green-dark); }
+
+/* Header / logo */
+.top-header { background: var(--thsin-navy); }
+.top-header .left-info li a { color: #fff; }
+.site-branding .thsin-logo { display: inline-flex; align-items: center; gap: 12px; }
+.site-branding .thsin-logo img { height: 56px; width: auto; max-width: 240px; object-fit: contain; }
+.site-branding .thsin-logo .thsin-logo-text { display: none; }
+@media (max-width: 767px) {
+    .site-branding .thsin-logo img { height: 44px; }
+}
+.nav-menu li a { color: var(--thsin-navy); }
+.nav-menu li.active a, .nav-menu li a:hover { color: var(--thsin-green-dark); }
+
+/* Buttons */
+.default-btn, .btn-primary {
+    background: var(--thsin-green);
+    border-color: var(--thsin-green);
+    color: #fff;
+}
+.default-btn:hover, .default-btn:focus, .btn-primary:hover, .btn-primary:focus {
+    background: var(--thsin-navy);
+    border-color: var(--thsin-navy);
+    color: #fff;
+}
+.thsin-btn-sky { background: var(--thsin-sky); border-color: var(--thsin-sky); }
+.thsin-btn-sky:hover, .thsin-btn-sky:focus { background: var(--thsin-indigo); border-color: var(--thsin-indigo); }
+
+/* Section accents */
+.heading-border { background: var(--thsin-green); }
+.section-heading h5, .sub-heading { color: var(--thsin-sky); }
+.bg-grey { background: var(--thsin-light); }
+.pager-header { background-color: var(--thsin-navy); }
+.pager-header h1, .pager-header h2 { color: #fff; }
+.pager-header .breadcrumb li, .pager-header .breadcrumb a { color: #d7e7f3; }
+
+/* Cards: thematic areas / projects / news */
+.thsin-card {
+    background: #fff;
+    border: 1px solid #dce8f1;
+    border-top: 4px solid var(--thsin-green);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.thsin-card:nth-child(3n+2) { border-top-color: var(--thsin-sky); }
+.thsin-card:nth-child(3n) { border-top-color: var(--thsin-indigo); }
+.thsin-card img.thsin-card-img { width: 100%; height: 210px; object-fit: cover; }
+.thsin-card .thsin-card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+.thsin-card .thsin-card-body p { flex: 1; }
+.thsin-meta { color: var(--thsin-sky); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.thsin-chip {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    background: var(--thsin-light); color: var(--thsin-navy);
+    font-size: 12px; font-weight: 600; margin: 0 6px 6px 0;
+}
+
+/* Impact counters */
+.counter-section, .thsin-counters { background: var(--thsin-navy); }
+.thsin-counters .counter-item h3, .counter-section h3 { color: #fff; }
+.thsin-counters .counter-item p, .counter-section p { color: #cfe3f2; }
+.thsin-counters .counter-item i { color: var(--thsin-sky); font-size: 34px; }
+
+/* Partners strip */
+.thsin-partners { background: #fff; }
+.thsin-partner-name {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 72px; padding: 12px; margin-bottom: 20px;
+    border: 1px solid #dce8f1; border-radius: 6px;
+    color: var(--thsin-navy); font-weight: 700; background: var(--thsin-light);
+}
+
+/* Project detail */
+.thsin-project-facts { background: var(--thsin-light); border-left: 4px solid var(--thsin-sky); padding: 20px 24px; }
+.thsin-project-facts dt { color: var(--thsin-navy); }
+.thsin-gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 6px; }
+.thsin-gallery-grid figure { margin-bottom: 24px; }
+.thsin-gallery-grid figcaption { font-size: 13px; color: #5a6b78; padding-top: 8px; }
+
+/* Footer */
+.footer-section { background: var(--thsin-navy); }
+.footer-section h4 { color: #fff; }
+.footer-section p, .footer-section li, .footer-section a { color: #cfe3f2; }
+.footer-section a:hover { color: #fff; }
+.footer-section .thsin-footer-logo { background: #fff; display: inline-block; padding: 8px 12px; border-radius: 6px; }
+.footer-section .thsin-footer-logo img { height: 52px; width: auto; }
+.footer-bottom { background: #12263f; }
+.footer-bottom p, .footer-bottom a { color: #a9c4da; }
+
+/* Forms / misc */
+.form-control:focus { border-color: var(--thsin-sky); box-shadow: 0 0 0 3px rgba(0, 150, 214, .18); }
+.spinner { border-top-color: var(--thsin-green); }
+::selection { background: var(--thsin-sky); color: #fff; }

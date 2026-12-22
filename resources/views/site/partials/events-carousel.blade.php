@@ -1,38 +1,32 @@
 @php
     $eventsHeading = $eventsHeading ?? $sections->get('events-heading');
+    $upcomingEvents = $events->filter(fn ($event) => $event->starts_at && $event->starts_at->isFuture());
+    $pastEvents = $events->filter(fn ($event) => ! $event->starts_at || $event->starts_at->isPast());
 @endphp
-
 <section class="events-section bg-grey bd-bottom padding">
-   <div class="container">
+    <div class="container">
         <div class="section-heading text-center mb-40">
-            <h2>{{ $eventsHeading?->heading ?? 'Upcoming Events' }}</h2>
+            <h2>{{ $eventsHeading?->heading ?? 'Events & Programme Highlights' }}</h2>
             <span class="heading-border"></span>
-            <p>{!! nl2br(e($eventsHeading?->body ?? 'Join our outreaches, orientations, and public accountability sessions.')) !!}</p>
-        </div><!-- /Section Heading -->
-        <div id="event-carousel" class="events-wrap owl-Carousel">
-            @forelse($events as $event)
-            <div class="events-item">
-                <div class="event-thumb">
-                   <img src="{{ \App\Support\Media::url($event->image_path, 'assets/demo-images/defaults/default-card-image.webp') }}" alt="{{ $event->title }}">
-                </div>
-                <div class="event-details">
-                    <h3>{{ $event->title }}</h3>
-                    <div class="event-info">
-                        <p><i class="ti-calendar"></i>Started On: {{ optional($event->starts_at)->format('M d, Y h:i A') ?? 'To be announced' }}.</p>
-                        <p><i class="ti-location-pin"></i>{{ trim(($event->venue ? $event->venue.', ' : '').($event->state ?? '')) ?: 'Location to be announced' }}.</p>
-                    </div>
-                    <p>{{ $event->description }}</p>
-                    <a href="{{ url('/events') }}" class="default-btn">Read More</a>
-                </div>
-            </div><!-- Event -->
-            @empty
-            <div class="events-item">
-                <div class="event-details">
-                    <h3>No upcoming events yet.</h3>
-                    <p>Publish an event in the admin panel to show it here.</p>
-                </div>
-            </div>
-            @endforelse
+            <p>{!! nl2br(e($eventsHeading?->body ?? 'Trainings, advocacy meetings and programme milestones.')) !!}</p>
         </div>
-   </div>
-</section><!-- Events Section -->
+        @if($upcomingEvents->isEmpty())
+            <p class="text-center mb-40">No upcoming public events are currently scheduled. Please contact us for partnership and training enquiries.</p>
+        @endif
+        <div class="row">
+            @foreach($events as $event)
+                <div class="col-md-4 xs-padding mb-30">
+                    <article class="thsin-card">
+                        <img class="thsin-card-img" src="{{ $event->imageUrl() }}" alt="{{ $event->title }}">
+                        <div class="thsin-card-body">
+                            <p class="thsin-meta"><i class="ti-calendar"></i> {{ optional($event->starts_at)->format('M d, Y') ?? 'Date to be announced' }}</p>
+                            <h3>{{ $event->title }}</h3>
+                            <p><i class="ti-location-pin"></i> {{ trim(($event->venue ? $event->venue.', ' : '').($event->state ?? '')) ?: 'Nigeria' }}</p>
+                            <p>{{ $event->description }}</p>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>

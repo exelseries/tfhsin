@@ -27,9 +27,12 @@ class NgoProjectsTable
                     ->searchable(),
                 TextColumn::make('lga')
                     ->searchable(),
-                TextColumn::make('budget_amount')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('period_label')
+                    ->label('Period')
+                    ->searchable(),
+                TextColumn::make('is_published')
+                    ->label('Published')
+                    ->boolean(),
                 TextColumn::make('start_date')
                     ->date()
                     ->sortable(),

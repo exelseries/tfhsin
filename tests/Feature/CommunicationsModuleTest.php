@@ -20,7 +20,7 @@ class CommunicationsModuleTest extends TestCase
 
     public function test_communications_admin_pages_render_for_admin(): void
     {
-        $admin = User::query()->where('email', 'admin@xngo.test')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@tfhsin.org')->firstOrFail();
 
         $this->actingAs($admin)
             ->get('/admin')

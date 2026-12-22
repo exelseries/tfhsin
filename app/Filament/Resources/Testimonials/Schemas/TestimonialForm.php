@@ -21,7 +21,9 @@ class TestimonialForm
                     ->required()
                     ->columnSpanFull(),
                 FileUpload::make('image_path')
-                    ->image(),
+                    ->image()
+                    ->directory('testimonials')
+                    ->visibility('public'),
                 TextInput::make('sort_order')
                     ->required()
                     ->numeric()
