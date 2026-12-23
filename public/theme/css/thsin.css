@@ -412,12 +412,12 @@ img { max-width: 100%; }
 .thsin-ed-details[open] > summary i { transform: rotate(180deg); }
 .thsin-ed-details .thsin-collapsible { padding-top: 14px; }
 @media (max-width: 991px) {
-    .thsin-profile-row { grid-template-columns: 1fr; }
-    .thsin-profile-subrow { grid-template-columns: 1fr 1fr; }
+    .row.thsin-profile-row { grid-template-columns: 1fr; }
+    .row.thsin-profile-subrow { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 767px) {
-    .thsin-profile-subrow { grid-template-columns: 1fr; }
-    .thsin-profile-row, .thsin-profile-subrow { gap: 22px; }
+    .row.thsin-profile-subrow { grid-template-columns: 1fr; }
+    .row.thsin-profile-row, .row.thsin-profile-subrow { gap: 22px; }
 }
 
 /* Promo cards fix: no hero overlap hiding photo heads, solid icon chip */
