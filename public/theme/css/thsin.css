@@ -388,3 +388,34 @@ img { max-width: 100%; }
 
 /* Sticky header stays above modern cards when scrolled */
 .header-section.navbar-fixed-top { z-index: 9999; background: var(--thsin-deep-1, #0b1e16); }
+
+
+/* ED portrait + equal-height profile cards + native read-more (2026-12-23) */
+.thsin-profile-row { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: stretch; }
+.thsin-profile-row:before, .thsin-profile-row:after { display: none; }
+.thsin-profile-row > [class*="col-"] { width: auto; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
+.thsin-profile-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; height: 100%; width: 100%; align-items: stretch; margin-left: 0; margin-right: 0; }
+.thsin-profile-subrow:before, .thsin-profile-subrow:after { display: none; }
+.thsin-profile-subrow > [class*="col-"] { width: auto; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
+.thsin-profile-row .thsin-card { flex: 1 1 auto; width: 100%; height: 100%; }
+.thsin-profile-row .thsin-card-body { flex: 1; display: flex; flex-direction: column; }
+.thsin-profile-row .thsin-card-body > p { flex: 0 1 auto; }
+.thsin-card-footer-link, .thsin-ed-details { margin-top: auto; }
+.thsin-ed-media { aspect-ratio: 16 / 10; }
+.thsin-ed-media img.thsin-card-img { object-position: center 22%; }
+.thsin-ed-details { padding-top: 14px; }
+.thsin-ed-details > summary { list-style: none; cursor: pointer; margin-top: 0; }
+.thsin-ed-details > summary::-webkit-details-marker { display: none; }
+.thsin-ed-details .thsin-read-more-close { display: none; }
+.thsin-ed-details[open] .thsin-read-more-open { display: none; }
+.thsin-ed-details[open] .thsin-read-more-close { display: inline; }
+.thsin-ed-details[open] > summary i { transform: rotate(180deg); }
+.thsin-ed-details .thsin-collapsible { padding-top: 14px; }
+@media (max-width: 991px) {
+    .thsin-profile-row { grid-template-columns: 1fr; }
+    .thsin-profile-subrow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+    .thsin-profile-subrow { grid-template-columns: 1fr; }
+    .thsin-profile-row, .thsin-profile-subrow { gap: 22px; }
+}
