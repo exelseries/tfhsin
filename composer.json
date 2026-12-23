@@ -2,8 +2,8 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "seunoseya44-tech/x-charity-ngo-management-system",
     "type": "project",
-    "description": "A Laravel and Filament NGO management system for programmes, fundraising, communications, compliance, and CMS-managed public pages.",
-    "keywords": ["laravel", "filament", "ngo", "charity", "cms", "fundraising", "nigeria"],
+    "description": "Official website and Filament CMS for Twinning for Health Support Initiative Nigeria (THSIN), RC 66993.",
+    "keywords": ["laravel", "filament", "ngo", "charity", "cms", "nigeria"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

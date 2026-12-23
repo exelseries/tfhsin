@@ -18,7 +18,7 @@ class Media
             return $path;
         }
 
-        if (str_starts_with($path, 'theme/') || str_starts_with($path, 'build/') || str_starts_with($path, 'assets/')) {
+        if (str_starts_with($path, 'theme/') || str_starts_with($path, 'build/') || str_starts_with($path, 'assets/') || str_starts_with($path, 'images/')) {
             return asset($path);
         }
 

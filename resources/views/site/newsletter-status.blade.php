@@ -1,21 +1,11 @@
-<!doctype html>
-<html class="no-js" lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ $title }} | {{ $site['site_name'] ?? 'X-NGO' }}</title>
-        <link rel="stylesheet" href="{{ asset('theme/css/bootstrap.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('theme/css/main.css') }}">
-    </head>
-    <body>
-        <section class="error-section padding">
-            <div class="container">
-                <div class="error-content text-center">
-                    <h2>{{ $title }}</h2>
-                    <p>{{ $message }}</p>
-                    <a href="{{ url('/') }}" class="default-btn">Back to Home</a>
-                </div>
-            </div>
-        </section>
-    </body>
-</html>
+@include('site.partials.head', ['pageTitle' => $title])
+@include('site.partials.header')
+<section class="error-section bd-bottom padding">
+    <div class="container text-center">
+        <img src="{{ asset('images/thsin/logo.png') }}" alt="THSIN logo" style="height:72px;">
+        <h2>{{ $title }}</h2>
+        <p>{{ $message }}</p>
+        <a href="{{ url('/') }}" class="default-btn">Back to Home</a>
+    </div>
+</section>
+@include('site.partials.footer')

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Sponsors\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -14,7 +15,11 @@ class SponsorForm
             ->components([
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('logo_path'),
+                FileUpload::make('logo_path')
+                    ->label('Partner Logo (optional)')
+                    ->image()
+                    ->directory('partners')
+                    ->visibility('public'),
                 TextInput::make('website_url')
                     ->url(),
                 TextInput::make('sort_order')

@@ -22,6 +22,10 @@ class PageSectionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Page Sections';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Website';
+
     public static function form(Schema $schema): Schema
     {
         return PageSectionForm::configure($schema);

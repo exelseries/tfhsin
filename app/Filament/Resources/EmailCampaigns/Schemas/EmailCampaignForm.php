@@ -25,11 +25,11 @@ class EmailCampaignForm
                     ->helperText('Short inbox preview text shown by many email clients.'),
                 TextInput::make('from_name')
                     ->required()
-                    ->default('X-NGO Foundation'),
+                    ->default('THSIN'),
                 TextInput::make('from_email')
                     ->email()
                     ->required()
-                    ->default('info@xngo.org.ng'),
+                    ->default('info@tfhsin.org'),
                 TextInput::make('reply_to')
                     ->email(),
                 Select::make('status')

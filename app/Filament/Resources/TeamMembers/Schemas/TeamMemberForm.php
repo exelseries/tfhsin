@@ -20,7 +20,9 @@ class TeamMemberForm
                 Textarea::make('bio')
                     ->columnSpanFull(),
                 FileUpload::make('image_path')
-                    ->image(),
+                    ->image()
+                    ->directory('team')
+                    ->visibility('public'),
                 TextInput::make('email')
                     ->label('Email address')
                     ->email(),

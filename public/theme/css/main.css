@@ -232,7 +232,7 @@ button{
 }
 
 .site-preloader-wrap .spinner {
-    background-color: #ffd83f;
+    background-color: #E5A823;
     position: absolute;
     left: 50%;
     top: 50%;
@@ -275,7 +275,7 @@ button{
     margin: 5px;
 }
 .default-btn{
-    background-color: #f8b864;
+    background-color: #198754;
     color: #fff;
     line-height: 45px;
     display: inline-block;
@@ -285,7 +285,7 @@ button{
     font-weight: 500;
 }
 .default-btn:hover{
-    background-color: #ffb451;
+    background-color: #0F5132;
     color: #fff;
 }
 .default-btn.btn_sm{
@@ -295,7 +295,7 @@ button{
 
 /*Section Heading Style*/
 .section-heading .heading-border{
-    border-top: 5px solid #f8b864;
+    border-top: 5px solid #198754;
     width: 50px;
     display: inline-block;
     margin-top: 0;
@@ -321,7 +321,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     overflow: hidden;
 }
 .circle:before{
-    background-color: #f8b864;
+    background-color: #198754;
     content: '';
     height: 800px;
     width: 800px;
@@ -333,7 +333,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     z-index: -1;
 }
 .shape:after{
-    background-color: #f8b864;
+    background-color: #198754;
     content: '';
     width: 50%;
     height: 680px;
@@ -368,7 +368,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
 .header-height{ width: 100%; }
 /*Top Header*/
 .top-header{
-    background-color: #f8b864;
+    background-color: #198754;
     padding: 10px 0;
 }
 .top-content-wrap ul li{
@@ -424,7 +424,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     font-size: 16px;
 }
 #mainmenu li a:hover{
-    color: #f8b864;
+    color: #198754;
 }
 /*Dropdown */
 #mainmenu li ul{
@@ -466,7 +466,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     transition: color 0.3s ease 0s, padding 0.3s ease 0s;
 }
 #mainmenu li > ul > li:hover a{
-    color: #f8b864;
+    color: #198754;
 }
 #mainmenu li > ul ul{
     background-color: #fff;
@@ -485,7 +485,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     color: #fff;
 }
 #mainmenu li ul li li a:hover{
-    color: #ffca3f !important;
+    color: #0F5132 !important;
 }
 
 /*Mobile Menu */
@@ -648,7 +648,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     line-height: 12px;
 }
 .nivo-controlNav a.active {
-    background-color: #2caee2;
+    background-color: #E5A823;
 }
 
 /* ==========================================================================
@@ -692,7 +692,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
 }
 .promo-content a:hover{
     text-decoration: underline;
-    color: #f8b864;
+    color: #198754;
 }
 .promo-section-2 .promo-content{padding: 0 30px;}
 .promo-section-2 .row .col-md-4:last-child > .promo-content{
@@ -726,13 +726,13 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     overflow: inherit;
 }
 .causes-thumb .progress .progress-bar{
-    background-color: #f8b864;
+    background-color: #198754;
     position: relative;
 }
 .causes-thumb .progress .progress-bar span{
     position: absolute;
     display: block;
-    background-color: #f8b864;
+    background-color: #198754;
     right: -2px;
     top: -10px;
     height: 30px;
@@ -781,7 +781,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     font-size: 12px;
 }
 .causes-content .donate-btn:hover{
-    background-color: #f8b864;
+    background-color: #198754;
     transition: all 0.2s ease-in-out;
 }
 .donation-box p{
@@ -789,14 +789,14 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     margin-right: 10px;
 }
 .donation-box i{
-    color: #f8b864;
+    color: #198754;
     margin-right: 5px;
 }
 .causes-content .read-more{
     color: #999;
 }
 .causes-content .read-more:hover{
-    color: #f8b864;
+    color: #198754;
     text-decoration: underline;
 }
 
@@ -889,14 +889,14 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     margin-bottom: 40px;
 }
 .campaigns-wrap .progress .progress-bar{
-    background-color: #f8b864;
+    background-color: #198754;
     position: relative;
     border-radius: 30px;
 }
 .campaigns-wrap .progress .progress-bar span{
     position: absolute;
     display: block;
-    background-color: #f8b864;
+    background-color: #198754;
     right: -2px;
     top: -10px;
     height: 30px;
@@ -987,7 +987,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     width: 100%;
 }
 .team-details h3{
-    color: #f8b864;
+    color: #198754;
     font-size: 20px;
     font-weight: 500;
     letter-spacing: 0;
@@ -1032,7 +1032,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     line-height: 35px;
 }
 .check-list i{
-    color: #f8b864;
+    color: #198754;
     margin-right: 10px;
 }
 
@@ -1062,7 +1062,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
 .counters .counter-content h3{
 	font-size: 48px;
 	margin: 10px 0;
-	color: #f8b864;
+	color: #198754;
     font-weight: 600;
 }
 .counters .counter-content h4{
@@ -1091,7 +1091,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     border: 1px dashed #ddd;
 }
 .event-info i{
-    color: #f8b864;
+    color: #198754;
     margin-right: 10px;
 }
 .event-info p{
@@ -1108,7 +1108,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
 /*Owl Navigation*/
 .owl-nav{}
 .owl-nav div{
-    background-color: #f8b864;
+    background-color: #198754;
     color: #fff;
     border-radius: 2px;
     width: 40px;
@@ -1173,7 +1173,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     transition: all 0.5s ease-in-out;
 }
 .testimonial-carousel .owl-dots .owl-dot.active{
-    background-color: #f8b864;
+    background-color: #198754;
     -webkit-transform: scale(1.2);
     transform: scale(1.2);
     transition: all 0.5s ease-in-out;
@@ -1221,7 +1221,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
 }
 .widget-content .social-icon li a{
     display: inline-block;
-    color: #f8b864;
+    color: #198754;
 }
 .widget-content .social-icon li a:hover{
     color: #fff;
@@ -1232,7 +1232,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     display: block;
 }
 .widget-content .widget-link li a:hover{
-    color: #f8b864;
+    color: #198754;
     text-decoration: underline;
 }
 .widget-content .address li{
@@ -1242,7 +1242,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     color: #999;
 }
 .widget-content .address li i{
-    color: #f8b864;
+    color: #198754;
     margin-right: 10px;
 }
 /* ==========================================================================
@@ -1265,7 +1265,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     display: inline-block;
 }
 .hero-content h4{
-    color: #f8b864;
+    color: #198754;
 }
 .hero-content p{
     color: #ddd;
@@ -1310,7 +1310,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     text-decoration: underline;
 }
 .breadcrumb .active{
-    color: #f8b864;
+    color: #198754;
     font-weight: 600;
     font-family: "Jost",sans-serif;
     text-transform: uppercase;
@@ -1365,7 +1365,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     cursor: pointer;
 }
 .gallery-filter li.active{
-    background-color: #f8b864;
+    background-color: #198754;
     color: #fff;
 }
 .gallery-wrap{
@@ -1392,7 +1392,7 @@ a,a:hover, .overlay, img, .form-control,  .form-control:hover, button{
     transition: all 0.3s ease-in-out;
 }
 .gallery-wrap .hover a{
-    background-color: #f8b864;
+    background-color: #198754;
     color: #fff;
     height: 40px;
     width: 40px;
@@ -1715,7 +1715,7 @@ span.date{
 }
 
 .comment-box .comment-head i:hover {
-	color: #03658c;
+	color: #0F5132;
 }
 
 .comment-box .comment-name {
@@ -1748,10 +1748,10 @@ span.date{
 	border-radius: 0 0 4px 4px;
 }
 
-.comment-box .comment-name.by-author, .comment-box .comment-name.by-author a {color: #03658c;}
+.comment-box .comment-name.by-author, .comment-box .comment-name.by-author a {color: #0F5132;}
 .comment-box .comment-name.by-author:after {
 	content: 'autor';
-	background: #03658c;
+	background: #0F5132;
 	color: #FFF;
 	font-size: 12px;
 	padding: 3px 5px;
@@ -1945,8 +1945,8 @@ span.date{
     box-shadow: 0px 16px 28px 0px rgba(0, 0, 0, 0.20);
 }
 .pagination_wrap li a.active{
-    background-color: #f8b864;
-    border: 1px solid #f8b864;
+    background-color: #198754;
+    border: 1px solid #198754;
     color: #fff;
 }
 
@@ -2038,14 +2038,14 @@ span.date{
     margin-left: 20px;
 }
 .footer-social li a:hover{
-    color: #f8b864;
+    color: #198754;
 }
 
 /* ==========================================================================
    22.0 Scroll To Top
    ========================================================================== */
 #scroll-to-top{
-    background-color: #f8b864;
+    background-color: #198754;
     display: none;
     width: 45px;
     height: 45px;
@@ -2060,28 +2060,6 @@ span.date{
     z-index: 999;
 }
 #scroll-to-top:hover{
-    background-color: #ffb451;
+    background-color: #0F5132;
     color: #fff;
-}
-
-.x-ngo-logo{
-    display: inline-block;
-    color: #263a4f;
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: 0;
-    padding: 7px 0;
-}
-.x-ngo-logo:hover,
-.x-ngo-logo:focus{
-    color: #f8b864;
-    text-decoration: none;
-}
-.x-ngo-footer-logo{
-    color: #fff;
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0 0 20px;
 }

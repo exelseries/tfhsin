@@ -6,6 +6,8 @@ use App\Jobs\SendCampaignEmail;
 use App\Models\ContactMessage;
 use App\Models\EmailCampaign;
 use App\Models\EmailCampaignRecipient;
+use App\Models\EmailList;
+use App\Models\EmailSubscriber;
 use App\Models\User;
 use App\Services\EmailCampaignService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -20,7 +22,7 @@ class CommunicationsModuleTest extends TestCase
 
     public function test_communications_admin_pages_render_for_admin(): void
     {
-        $admin = User::query()->where('email', 'admin@xngo.test')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@tfhsin.org')->firstOrFail();
 
         $this->actingAs($admin)
             ->get('/admin')
@@ -94,7 +96,35 @@ class CommunicationsModuleTest extends TestCase
     {
         Queue::fake();
 
-        $campaign = EmailCampaign::query()->firstOrFail();
+        $list = EmailList::query()->create([
+            'name' => 'THSIN Updates',
+            'slug' => 'thsin-updates',
+            'is_active' => true,
+        ]);
+
+        foreach (range(1, 4) as $number) {
+            $subscriber = EmailSubscriber::query()->create([
+                'name' => "Supporter {$number}",
+                'email' => "supporter{$number}@example.com",
+                'status' => 'subscribed',
+                'source' => 'test',
+            ]);
+            $list->subscribers()->attach($subscriber->id);
+        }
+
+        $campaign = EmailCampaign::query()->create([
+            'name' => 'THSIN Programme Update',
+            'subject' => 'THSIN programme update',
+            'from_name' => 'THSIN',
+            'from_email' => 'info@tfhsin.org',
+            'status' => 'draft',
+            'audience_type' => 'list',
+            'email_list_id' => $list->id,
+            'body' => 'Programme update from THSIN.',
+            'button_label' => 'What We Do',
+            'button_url' => '/what-we-do',
+]);
+
         $count = app(EmailCampaignService::class)->queueCampaign($campaign);
 
         $this->assertSame(4, $count);
@@ -108,8 +138,8 @@ class CommunicationsModuleTest extends TestCase
 
         $this->assertNotNull($recipient->fresh()->opened_at);
 
-        $this->get('/mail/click/'.$recipient->tracking_token.'?url='.base64_encode('/causes'))
-            ->assertRedirect(url('/causes'));
+        $this->get('/mail/click/'.$recipient->tracking_token.'?url='.base64_encode('/what-we-do'))
+            ->assertRedirect(url('/what-we-do'));
 
         $this->assertNotNull($recipient->fresh()->clicked_at);
     }

@@ -28,7 +28,7 @@ class PageSection extends Model
         return data_get($this->content ?? [], $key, $default);
     }
 
-    public function imageUrl(string $fallback): string
+    public function imageUrl(string $fallback = 'images/thsin/logo.png'): string
     {
         return Media::url($this->image_path, $fallback);
     }

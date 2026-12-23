@@ -8,6 +8,8 @@ use App\Models\CmsPage;
 use App\Models\ContactMessage;
 use App\Models\Event;
 use App\Models\GalleryItem;
+use App\Models\NgoProject;
+use App\Models\PublicDocument;
 use App\Models\Sponsor;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
@@ -49,27 +51,26 @@ class SitePageController extends Controller
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(),
+            'projects' => NgoProject::query()
+                ->where('is_published', true)
+                ->orderBy('sort_order')
+                ->take(3)
+                ->get(),
+            'documents' => PublicDocument::query()
+                ->where('is_published', true)
+                ->orderBy('sort_order')
+                ->get(),
         ]);
     }
 
     public function homeModern(): View
     {
-        return view('site.pages.index-2', $this->pagePayload('home-modern') + [
-            'causes' => Cause::query()
-                ->where('status', 'active')
-                ->latest('published_at')
-                ->take(3)
-                ->get(),
-            'events' => Event::query()
-                ->where('is_published', true)
-                ->orderBy('starts_at')
-                ->take(3)
-                ->get(),
-            'posts' => BlogPost::query()
-                ->where('is_published', true)
-                ->latest('published_at')
-                ->take(3)
-                ->get(),
+        return $this->home();
+    }
+
+    public function about(): View
+    {
+        return view('site.pages.about', $this->pagePayload('about') + [
             'teamMembers' => TeamMember::query()
                 ->where('is_active', true)
                 ->orderBy('sort_order')
@@ -83,21 +84,10 @@ class SitePageController extends Controller
         ]);
     }
 
-    public function about(): View
-    {
-        return view('site.pages.about', $this->pagePayload('about') + [
-            'teamMembers' => TeamMember::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->take(4)
-                ->get(),
-        ]);
-    }
-
     public function causes(): View
     {
         return view('site.pages.causes', $this->pagePayload('causes') + [
-            'pageTitle' => 'Causes',
+            'pageTitle' => 'What We Do',
             'causes' => Cause::query()
                 ->where('status', 'active')
                 ->latest('published_at')
@@ -115,6 +105,38 @@ class SitePageController extends Controller
             'sponsors' => Sponsor::query()
                 ->where('is_active', true)
                 ->orderBy('sort_order')
+                ->get(),
+        ]);
+    }
+
+
+    public function projects(): View
+    {
+        return view('site.pages.projects', $this->pagePayload('projects') + [
+            'pageTitle' => 'Projects',
+            'projects' => NgoProject::query()
+                ->where('is_published', true)
+                ->orderBy('sort_order')
+                ->get(),
+            'documents' => PublicDocument::query()
+                ->where('is_published', true)
+                ->orderBy('sort_order')
+                ->get(),
+        ]);
+    }
+
+    public function project(NgoProject $project): View
+    {
+        abort_unless($project->is_published, 404);
+
+        return view('site.pages.project-single', $this->pagePayload('projects') + [
+            'pageTitle' => $project->title,
+            'project' => $project,
+            'projects' => NgoProject::query()
+                ->where('is_published', true)
+                ->whereKeyNot($project->getKey())
+                ->orderBy('sort_order')
+                ->take(3)
                 ->get(),
         ]);
     }
@@ -138,7 +160,7 @@ class SitePageController extends Controller
     public function team(): View
     {
         return view('site.pages.team', $this->pagePayload('volunteers') + [
-            'pageTitle' => 'Volunteers',
+            'pageTitle' => 'Our Team',
             'teamMembers' => TeamMember::query()
                 ->where('is_active', true)
                 ->orderBy('sort_order')
@@ -160,7 +182,7 @@ class SitePageController extends Controller
     public function blog(): View
     {
         return view('site.pages.blog-grid', $this->pagePayload('blog') + [
-            'pageTitle' => 'Blog',
+            'pageTitle' => 'News',
             'posts' => BlogPost::query()
                 ->where('is_published', true)
                 ->latest('published_at')
@@ -170,6 +192,8 @@ class SitePageController extends Controller
 
     public function post(?BlogPost $post = null): View
     {
+        abort_if($post !== null && ! $post->is_published, 404);
+
         $post ??= BlogPost::query()
             ->where('is_published', true)
             ->latest('published_at')
@@ -193,7 +217,7 @@ class SitePageController extends Controller
 
     public function blogLeftSidebar(): View
     {
-        return view('site.pages.blog-left-sidebar', $this->pagePayload('blog') + [
+        return view('site.pages.blog-grid', $this->pagePayload('blog') + [
             'posts' => BlogPost::query()
                 ->where('is_published', true)
                 ->latest('published_at')
@@ -203,7 +227,7 @@ class SitePageController extends Controller
 
     public function blogRightSidebar(): View
     {
-        return view('site.pages.blog-right-sidebar', $this->pagePayload('blog') + [
+        return view('site.pages.blog-grid', $this->pagePayload('blog') + [
             'posts' => BlogPost::query()
                 ->where('is_published', true)
                 ->latest('published_at')
@@ -233,7 +257,7 @@ class SitePageController extends Controller
             'user_agent' => (string) $request->userAgent(),
         ]);
 
-        return back()->with('contact_status', 'Thank you. Your message has been received by the X-NGO team.');
+        return back()->with('contact_status', 'Thank you. Your message has been received by the THSIN team.');
     }
 
     public function notFound(): View

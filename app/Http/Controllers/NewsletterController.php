@@ -55,7 +55,7 @@ class NewsletterController extends Controller
 
         $subscriber->lists()->syncWithoutDetaching([$list->id]);
 
-        return back()->with('newsletter_status', 'Thank you. You are subscribed to X-NGO updates.');
+        return back()->with('newsletter_status', 'Thank you. You are subscribed to THSIN updates.');
     }
 
     public function unsubscribe(string $token): View
@@ -82,7 +82,7 @@ class NewsletterController extends Controller
         return view('site.newsletter-status', [
             'title' => $subscriber ? 'You have been unsubscribed' : 'Subscriber not found',
             'message' => $subscriber
-                ? 'You will no longer receive X-NGO campaign emails. You can subscribe again from the website at any time.'
+                ? 'You will no longer receive THSIN campaign emails. You can subscribe again from the website at any time.'
                 : 'The unsubscribe link is invalid or has expired.',
         ]);
     }

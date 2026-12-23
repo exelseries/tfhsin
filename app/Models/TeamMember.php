@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Media;
 use Illuminate\Database\Eloquent\Model;
 
 class TeamMember extends Model
@@ -13,5 +14,10 @@ class TeamMember extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function imageUrl(string $fallback = 'images/thsin/logo.png'): string
+    {
+        return Media::url($this->image_path, $fallback);
     }
 }

@@ -20,17 +20,17 @@ class CmsPageForm
                     ->maxLength(255),
                 TextInput::make('slug')
                     ->required()
-                    ->helperText('Public page key, e.g. home, causes, events, gallery.'),
+                    ->helperText('Public page key, e.g. home, causes, projects, events, gallery.'),
                 Select::make('template')
                     ->options([
                         'index' => 'Home default',
-                        'index-2' => 'Home modern',
                         'about' => 'About',
-                        'causes' => 'Causes',
+                        'causes' => 'What We Do',
+                        'projects' => 'Projects',
                         'event' => 'Events',
                         'gallery' => 'Gallery',
-                        'team' => 'Volunteers',
-                        'blog-grid' => 'Blog grid',
+                        'team' => 'Our Team',
+                        'blog-grid' => 'News',
                         'contact' => 'Contact',
                     ])
                     ->searchable()
