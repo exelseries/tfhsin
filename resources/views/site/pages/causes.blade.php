@@ -4,9 +4,9 @@
 <section class="causes-section bd-bottom padding">
     <div class="container">
         @forelse($causes as $cause)
-            <article id="{{ $cause->slug }}" class="row mb-40">
+            <article id="{{ $cause->slug }}" class="row mb-40 thsin-cause-row">
                 <div class="col-md-5 xs-padding">
-                    <img src="{{ $cause->imageUrl() }}" alt="{{ $cause->title }}" style="width:100%;height:300px;object-fit:cover;border-radius:6px;">
+                    <img class="thsin-cause-img" src="{{ $cause->imageUrl() }}" alt="{{ $cause->title }}" loading="lazy">
                 </div>
                 <div class="col-md-7 xs-padding">
                     <h2>{{ $cause->title }}</h2>

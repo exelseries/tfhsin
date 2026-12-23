@@ -12,7 +12,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-6 xs-padding">
-                @if($intro?->image_path)<img src="{{ $intro->imageUrl() }}" alt="{{ $intro->heading }}" style="width:100%;border-radius:6px;">@endif
+                @if($intro?->image_path)<img src="{{ $intro->imageUrl() }}" alt="{{ $intro->heading }}" class="thsin-about-img">@endif
             </div>
             <div class="col-md-6 xs-padding">
                 <h2>{{ $intro?->heading ?? 'Who We Are' }}</h2>

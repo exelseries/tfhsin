@@ -24,6 +24,8 @@ class User extends Authenticatable implements FilamentUser
         'name',
         'email',
         'password',
+        'is_super_admin',
+        'is_ghost',
     ];
 
     /**
@@ -46,13 +48,31 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_super_admin' => 'boolean',
+            'is_ghost' => 'boolean',
         ];
+    }
+
+    public function isGhost(): bool
+    {
+        return (bool) $this->is_ghost;
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        // Ghost admins always have full super-admin privileges.
+        return (bool) $this->is_super_admin || $this->isGhost();
     }
 
     public function canAccessPanel(Panel $panel): bool
     {
-        // Legacy demo-admin domain kept until a THSIN admin account is confirmed,
-        // so existing staff are not locked out of /admin after deployment.
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        // Legacy demo-admin account kept until the THSIN super admin login
+        // is verified live, so existing staff are not locked out of /admin.
+        // Remove the admin@xngo.test allowance after that verification.
         return str_ends_with($this->email, '@tfhsin.org')
             || $this->email === 'admin@xngo.test';
     }

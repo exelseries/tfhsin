@@ -8,13 +8,13 @@
         </div>
         <div class="row">
             @forelse($causes as $cause)
-                <div class="col-md-4 xs-padding mb-30">
+                <div class="col-md-4 col-sm-6 xs-padding mb-30 thsin-card-col">
                     <article class="thsin-card">
                         <img class="thsin-card-img" src="{{ $cause->imageUrl() }}" alt="{{ $cause->title }}">
                         <div class="thsin-card-body">
                             <h3>{{ $cause->title }}</h3>
                             <p>{{ $cause->excerpt }}</p>
-                            <a href="{{ url('/what-we-do') }}#{{ $cause->slug }}" class="read-more">Learn More</a>
+                            <a href="{{ url('/what-we-do') }}#{{ $cause->slug }}" class="thsin-pill-btn">Learn More <i class="ti-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 </div>

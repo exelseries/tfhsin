@@ -5,7 +5,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-8 xs-padding">
-                <img src="{{ $project->imageUrl() }}" alt="{{ $project->title }}" style="width:100%;max-height:460px;object-fit:cover;border-radius:6px;">
+                @include('site.partials.project-media', ['project' => $project, 'variant' => 'hero'])
                 <h2 class="mt-30">About This Project</h2>
                 <span class="heading-border"></span>
                 <p><strong>{{ $project->summary }}</strong></p>
@@ -22,7 +22,7 @@
                     <h3 class="mt-30">Project Gallery</h3>
                     <div class="row thsin-gallery-grid">
                         @foreach($project->galleryItems() as $item)
-                            <div class="col-md-6 xs-padding">
+                            <div class="col-md-6 col-sm-6 xs-padding mb-30">
                                 <figure>
                                     <img src="{{ \App\Support\Media::url($item['path'], 'images/thsin/logo.png') }}" alt="{{ $item['caption'] ?: $project->title }}">
                                     @if($item['caption'])<figcaption>{{ $item['caption'] }}</figcaption>@endif

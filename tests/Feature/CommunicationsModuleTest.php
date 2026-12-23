@@ -18,7 +18,15 @@ class CommunicationsModuleTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected bool $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Explicit seed: RefreshDatabase only honours $seed on the first
+        // migration pass, so relying on it breaks when another test class
+        // (AdminUsersTest) migrates first without seeding.
+        $this->seed(\Database\Seeders\NgoDemoSeeder::class);
+    }
 
     public function test_communications_admin_pages_render_for_admin(): void
     {

@@ -15,7 +15,7 @@
         @endif
         <div class="row">
             @foreach($events as $event)
-                <div class="col-md-4 xs-padding mb-30">
+                <div class="col-md-4 col-sm-6 xs-padding mb-30 thsin-card-col">
                     <article class="thsin-card">
                         <img class="thsin-card-img" src="{{ $event->imageUrl() }}" alt="{{ $event->title }}">
                         <div class="thsin-card-body">
