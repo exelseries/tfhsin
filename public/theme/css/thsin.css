@@ -419,3 +419,17 @@ img { max-width: 100%; }
     .thsin-profile-subrow { grid-template-columns: 1fr; }
     .thsin-profile-row, .thsin-profile-subrow { gap: 22px; }
 }
+
+/* Promo cards fix: no hero overlap hiding photo heads, solid icon chip */
+.promo-section { margin-top: 44px; z-index: 10; }
+.thsin-promo-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.thsin-promo-card .thsin-card-media { aspect-ratio: 16 / 9; flex: none; }
+.thsin-promo-card .thsin-card-media img.thsin-card-img { object-position: center 22%; }
+.thsin-promo-card .thsin-icon-chip {
+    left: 16px; bottom: 16px; width: 48px; height: 48px;
+    background: var(--thsin-forest); color: #fff;
+    border: 2px solid rgba(255,255,255,.9);
+}
+.thsin-promo-card .thsin-card-body { flex: 1; display: flex; flex-direction: column; }
+.thsin-promo-card .thsin-pill-btn { margin-top: auto; }
+@media (max-width: 767px) { .promo-section { margin-top: 28px; } }
