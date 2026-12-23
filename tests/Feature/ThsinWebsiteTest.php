@@ -10,7 +10,15 @@ class ThsinWebsiteTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected bool $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Explicit seed: RefreshDatabase only honours $seed on the first
+        // migration pass, so relying on it breaks when another test class
+        // (AdminUsersTest) migrates first without seeding.
+        $this->seed(\Database\Seeders\NgoDemoSeeder::class);
+    }
 
     public function test_home_page_shows_thsin_identity_and_no_placeholders(): void
     {

@@ -385,3 +385,6 @@ img { max-width: 100%; }
 /* Equal-height rows where card columns are present */
 .row:has(> .thsin-card-col) { display: flex; flex-wrap: wrap; }
 .row:has(> .thsin-card-col):before, .row:has(> .thsin-card-col):after { display: none; }
+
+/* Sticky header stays above modern cards when scrolled */
+.header-section.navbar-fixed-top { z-index: 9999; background: var(--thsin-deep-1, #0b1e16); }
