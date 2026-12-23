@@ -391,12 +391,12 @@ img { max-width: 100%; }
 
 
 /* ED portrait + equal-height profile cards + native read-more (2026-12-23) */
-.thsin-profile-row { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: stretch; }
+.row.thsin-profile-row { display: grid !important; grid-template-columns: 1fr 2fr; gap: 30px; align-items: stretch; }
 .thsin-profile-row:before, .thsin-profile-row:after { display: none; }
-.thsin-profile-row > [class*="col-"] { width: auto; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
-.thsin-profile-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; height: 100%; width: 100%; align-items: stretch; margin-left: 0; margin-right: 0; }
+.thsin-profile-row > [class*="col-"] { width: auto; max-width: none; flex: initial; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
+.row.thsin-profile-subrow { display: grid !important; grid-template-columns: 1fr 1fr; gap: 30px; height: 100%; width: 100%; align-items: stretch; margin-left: 0; margin-right: 0; }
 .thsin-profile-subrow:before, .thsin-profile-subrow:after { display: none; }
-.thsin-profile-subrow > [class*="col-"] { width: auto; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
+.thsin-profile-subrow > [class*="col-"] { width: auto; max-width: none; flex: initial; float: none; padding-left: 0; padding-right: 0; margin-bottom: 0; display: flex; }
 .thsin-profile-row .thsin-card { flex: 1 1 auto; width: 100%; height: 100%; }
 .thsin-profile-row .thsin-card-body { flex: 1; display: flex; flex-direction: column; }
 .thsin-profile-row .thsin-card-body > p { flex: 0 1 auto; }

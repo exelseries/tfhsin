@@ -5,7 +5,7 @@
     // Colour portrait of Justice Ulunta supplied by Faithful (2026-12-23).
     // The old seeded group/training photo is overridden so the portrait shows
     // immediately on deploy; any other staff CMS upload is respected.
-    $leaderPortrait = asset('images/thsin/justice-ulunta-executive-director.jpg');
+    $leaderPortrait = asset('images/thsin/justice-ulunta-executive-director.svg');
     $leaderImage = ($leaderProfile?->image_path && !str_contains($leaderProfile->image_path, 'harmonized-report-traini-01'))
         ? $leaderProfile->imageUrl()
         : $leaderPortrait;
