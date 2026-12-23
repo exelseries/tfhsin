@@ -154,6 +154,7 @@ a:hover, a:focus { color: var(--thsin-forest); }
 
 /* Keep 8-item nav + Partner button on one row at desktop widths */
 @media (min-width: 992px) {
+    .bottom-header .thsin-nav-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: nowrap; }
     .bottom-header .nav-menu { white-space: nowrap; }
     .bottom-header .nav-menu > li > a { padding-left: 8px; padding-right: 8px; }
     .bottom-header .default-btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }

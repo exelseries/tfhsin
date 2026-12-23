@@ -20,14 +20,14 @@
     <div class="bottom-header">
         <div class="container">
             <div class="bottom-content-wrap row">
-                <div class="col-sm-4">
+                <div class="col-sm-3">
                     <div class="site-branding">
                         <a href="{{ url('/') }}" class="thsin-logo" aria-label="THSIN — Twinning for Health Support Initiative Nigeria">
                             <img src="{{ asset('images/thsin/logo.png') }}" alt="Twinning for Health Support Initiative Nigeria (THSIN) logo">
                         </a>
                     </div>
                 </div>
-                <div class="col-sm-8 text-right">
+                <div class="col-sm-9 text-right thsin-nav-wrap">
                     <ul id="mainmenu" class="nav navbar-nav nav-menu">
                         @forelse($primaryNavigation as $item)
                             @php $itemPath = trim($item->url, '/'); @endphp
