@@ -8,15 +8,15 @@
         </div>
         <div class="row">
             @forelse($projects as $project)
-                <div class="col-md-4 xs-padding mb-30">
+                <div class="col-md-4 col-sm-6 xs-padding mb-30 thsin-card-col">
                     <article class="thsin-card">
-                        <img class="thsin-card-img" src="{{ $project->imageUrl() }}" alt="{{ $project->title }}">
+                        @include('site.partials.project-media', ['project' => $project])
                         <div class="thsin-card-body">
                             <p class="thsin-meta">{{ $project->period_label }}@if($project->coverage) &middot; {{ $project->coverage }}@endif</p>
                             <h3><a href="{{ route('site.project-single', $project->slug) }}">{{ $project->title }}</a></h3>
                             <p>{{ $project->summary }}</p>
                             @if($project->program_area)<span class="thsin-chip">{{ $project->program_area }}</span>@endif
-                            <a href="{{ route('site.project-single', $project->slug) }}" class="read-more">View Project</a>
+                            <a href="{{ route('site.project-single', $project->slug) }}" class="thsin-pill-btn">View Project <i class="ti-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 </div>

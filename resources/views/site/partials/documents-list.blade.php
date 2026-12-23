@@ -8,9 +8,10 @@
         </div>
         <div class="row">
             @foreach($documents as $document)
-                <div class="col-md-4 xs-padding mb-30">
+                <div class="col-md-4 col-sm-6 xs-padding mb-30 thsin-card-col">
                     <article class="thsin-card">
                         <div class="thsin-card-body">
+                            <span class="thsin-doc-icon" aria-hidden="true"><i class="ti-folder"></i></span>
                             @if($document->category)<p class="thsin-meta">{{ $document->category }}</p>@endif
                             <h3>{{ $document->title }}</h3>
                             <p>{{ $document->description }}</p>

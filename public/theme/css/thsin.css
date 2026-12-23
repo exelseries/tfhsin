@@ -159,3 +159,229 @@ a:hover, a:focus { color: var(--thsin-forest); }
     .bottom-header .nav-menu > li > a { padding-left: 8px; padding-right: 8px; }
     .bottom-header .default-btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
 }
+
+/* ==========================================================================
+   Modern card system (2026-12-23 refresh) — consistent radius, soft shadow,
+   hover lift, pill buttons, branded project placeholders, mobile polish.
+   Loaded after main.css + responsive.css, so these rules win on conflicts.
+   ========================================================================== */
+:root {
+    --thsin-radius: 18px;
+    --thsin-shadow: 0 6px 24px rgba(11, 30, 22, .08);
+    --thsin-shadow-hover: 0 16px 40px rgba(11, 30, 22, .16);
+    --thsin-border: #dcebe1;
+}
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* Equal-height card columns */
+.thsin-card-col { display: flex; }
+.thsin-card-col > .thsin-card { flex: 1 1 auto; width: 100%; }
+
+.thsin-card {
+    border: 1px solid var(--thsin-border);
+    border-top: 1px solid var(--thsin-border);
+    border-radius: var(--thsin-radius);
+    box-shadow: var(--thsin-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.thsin-card:hover { transform: translateY(-5px); box-shadow: var(--thsin-shadow-hover); }
+.thsin-card-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--thsin-light); }
+.thsin-card img.thsin-card-img,
+.thsin-card-media img.thsin-card-img {
+    width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
+    transition: transform .4s ease;
+}
+.thsin-card:hover .thsin-card-media img.thsin-card-img { transform: scale(1.04); }
+.thsin-card > img.thsin-card-img { aspect-ratio: 16 / 10; height: auto; }
+.thsin-card .thsin-card-body { padding: 24px; gap: 4px; }
+.thsin-card h3 { font-size: 20px; line-height: 1.35; margin: 6px 0 10px; }
+.thsin-card h3 a { color: var(--thsin-forest-dark); }
+.thsin-card h3 a:hover { color: var(--thsin-green); }
+.thsin-card p { line-height: 1.65; }
+.thsin-meta { margin-bottom: 4px; }
+.thsin-chip { padding: 5px 12px; border-radius: 999px; align-self: flex-start; }
+
+/* Pill buttons (card links + read more) */
+.thsin-pill-btn {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    min-height: 44px; padding: 10px 20px; margin-top: 14px;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--thsin-green); color: #fff !important;
+    font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none;
+    box-shadow: 0 6px 16px rgba(25, 135, 84, .28);
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.thsin-pill-btn:hover, .thsin-pill-btn:focus {
+    background: var(--thsin-forest); color: #fff !important; text-decoration: none;
+    transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 81, 50, .32);
+}
+.thsin-pill-btn:focus-visible { outline: 3px solid var(--thsin-gold); outline-offset: 2px; }
+.thsin-pill-btn i { font-size: 12px; transition: transform .2s ease; }
+.thsin-pill-btn:hover i { transform: translateX(3px); }
+.thsin-read-more-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+.thsin-read-more-btn[aria-expanded="true"]:hover i { transform: rotate(180deg); }
+.default-btn { border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; }
+
+/* Home promo cards */
+.promo-section { padding: 0 0 34px; background: transparent; position: relative; z-index: 5; }
+.thsin-icon-chip {
+    position: absolute; left: 18px; bottom: 18px; z-index: 2;
+    width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .94); color: var(--thsin-forest);
+    font-size: 20px; box-shadow: 0 8px 20px rgba(11, 30, 22, .22);
+}
+.thsin-promo-card h3 { margin-top: 0; }
+
+/* Branded placeholder for projects without a verified matched photo */
+.thsin-project-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center; padding: 24px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(110, 231, 183, .22) 0 90px, transparent 91px),
+        radial-gradient(circle at 10% 90%, rgba(229, 168, 35, .18) 0 70px, transparent 71px),
+        var(--thsin-gradient);
+    color: #fff;
+}
+.thsin-placeholder-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(163, 191, 178, .5);
+    color: var(--thsin-mint-bright); font-size: 22px;
+}
+.thsin-placeholder-monogram { font-size: 34px; font-weight: 800; letter-spacing: .12em; color: #fff; line-height: 1.1; }
+.thsin-placeholder-area { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--thsin-sage); max-width: 90%; }
+.thsin-project-hero-media { border-radius: var(--thsin-radius); overflow: hidden; box-shadow: var(--thsin-shadow); aspect-ratio: 16 / 9; }
+.thsin-project-hero-media img.thsin-card-img { width: 100%; height: 100%; object-fit: cover; }
+.thsin-project-facts { border-radius: var(--thsin-radius); box-shadow: var(--thsin-shadow); }
+
+/* ED welcome + profile cards */
+.thsin-ed-media { aspect-ratio: 16 / 11; }
+.thsin-ed-media img.thsin-card-img { object-position: 68% 28%; }
+.thsin-ed-card h3 span { display: block; font-size: 14px; font-weight: 600; color: var(--thsin-green); margin-top: 3px; }
+.thsin-collapsible p { margin-bottom: 12px; }
+.thsin-profile-row .thsin-card { height: 100%; }
+
+/* Testimonials / success stories */
+.thsin-testimonial-card {
+    position: relative; height: 100%; margin: 6px 4px 18px;
+    background: #fff; border: 1px solid var(--thsin-border);
+    border-radius: var(--thsin-radius); box-shadow: var(--thsin-shadow);
+    padding: 30px 26px 24px; display: flex; flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.thsin-testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--thsin-shadow-hover); }
+.thsin-quote-mark {
+    position: absolute; top: -16px; left: 22px;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--thsin-gold); color: var(--thsin-deep-1); font-size: 16px;
+    box-shadow: 0 8px 18px rgba(229, 168, 35, .4);
+}
+.thsin-testimonial-card > p { flex: 1; line-height: 1.7; }
+.thsin-testimonial-card .testi-footer { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.thsin-testimonial-card .testi-footer img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: 0 0 52px; }
+.thsin-avatar-initials {
+    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--thsin-gradient); color: var(--thsin-mint-bright);
+    font-weight: 800; font-size: 17px; letter-spacing: .04em;
+}
+.thsin-testimonial-card .testi-footer h4 { margin: 0; font-size: 16px; line-height: 1.4; }
+.thsin-testimonial-card .testi-footer h4 span { display: block; font-size: 13px; font-weight: 600; color: var(--thsin-green); }
+.testimonial-carousel .owl-stage { display: flex; }
+.testimonial-carousel .owl-item { display: flex; }
+.testimonial-carousel .owl-item > .thsin-testimonial-card { flex: 1; }
+.testimonial-carousel .owl-dots .owl-dot span { width: 11px; height: 11px; }
+.testimonial-carousel .owl-dots .owl-dot.active span { background: var(--thsin-green); }
+
+/* Gallery / partners / documents */
+.thsin-gallery-card {
+    background: #fff; border: 1px solid var(--thsin-border);
+    border-radius: var(--thsin-radius); overflow: hidden; box-shadow: var(--thsin-shadow);
+    height: 100%; margin: 0; transition: transform .25s ease, box-shadow .25s ease;
+}
+.thsin-gallery-card:hover { transform: translateY(-5px); box-shadow: var(--thsin-shadow-hover); }
+.thsin-gallery-grid .thsin-gallery-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; display: block; }
+.thsin-gallery-card figcaption { padding: 14px 18px 18px; line-height: 1.55; }
+.thsin-partner-name {
+    border-radius: 14px; box-shadow: var(--thsin-shadow); background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.thsin-partner-name:hover { transform: translateY(-4px); box-shadow: var(--thsin-shadow-hover); }
+.thsin-doc-icon {
+    width: 48px; height: 48px; border-radius: 14px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--thsin-light); color: var(--thsin-forest); font-size: 20px;
+}
+
+/* Counters */
+.thsin-counters { padding: 56px 0; }
+.thsin-counters .counter-content h3 { font-size: 40px; font-weight: 800; margin: 10px 0 6px; }
+.thsin-counters .counter-content h4 { font-size: 15px; }
+
+/* Section headings + page header */
+.section-heading h2 { font-size: 34px; line-height: 1.25; }
+.heading-border { width: 64px; height: 4px; border-radius: 999px; display: inline-block; }
+
+/* Footer tap targets */
+.footer-section a { display: inline-block; padding: 4px 0; }
+.footer-bottom a { padding: 6px 4px; }
+
+/* ---- Tablet ---- */
+@media (max-width: 991px) {
+    .slider-text h1 { font-size: 40px; line-height: 1.2; }
+    .pager-header h1, .pager-header h2 { font-size: 34px; }
+    .section-heading h2 { font-size: 29px; }
+    .promo-section { padding: 48px 0 24px; }
+    .thsin-counters .counter-content h3 { font-size: 34px; }
+}
+
+/* ---- Mobile (390px class devices) ---- */
+@media (max-width: 767px) {
+    .container { padding-left: 18px; padding-right: 18px; }
+    .padding { padding-top: 52px; padding-bottom: 52px; }
+    .slider-text h1 { font-size: 30px; line-height: 1.25; }
+    .slider-text p { font-size: 15px; line-height: 1.6; }
+    .slider-text .default-btn { width: 100%; margin: 6px 0; }
+    .pager-header { padding: 44px 0; }
+    .pager-header h1, .pager-header h2 { font-size: 28px; line-height: 1.3; }
+    .section-heading h2 { font-size: 25px; }
+    .thsin-card .thsin-card-body { padding: 20px; }
+    .thsin-card h3 { font-size: 18px; }
+    .thsin-pill-btn { width: 100%; justify-content: center; }
+    .thsin-placeholder-monogram { font-size: 28px; }
+    .thsin-counters { padding: 40px 0 24px; }
+    .thsin-counters .counter-content { margin-bottom: 26px; }
+    .thsin-counters .counter-content h3 { font-size: 27px; }
+    .thsin-counters .counter-item i, .counters .counter-content i { font-size: 27px; }
+    .thsin-counters .counter-content h4 { font-size: 13px; line-height: 1.45; }
+    .thsin-partner-name { min-height: 60px; font-size: 13px; padding: 10px 8px; }
+    .slicknav_btn { min-width: 44px; min-height: 44px; }
+    .slicknav_nav a { padding: 13px 16px; }
+    .footer-section .col-md-4, .footer-section .col-sm-6 { margin-bottom: 28px; }
+    #scroll-to-top { width: 46px; height: 46px; line-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thsin-card, .thsin-testimonial-card, .thsin-gallery-card, .thsin-pill-btn { transition: none; }
+    .thsin-card:hover, .thsin-testimonial-card:hover, .thsin-gallery-card:hover { transform: none; }
+}
+.thsin-cause-row {
+    background: #fff; border: 1px solid var(--thsin-border); border-radius: var(--thsin-radius);
+    box-shadow: var(--thsin-shadow); padding: 22px 8px; margin-left: 0; margin-right: 0;
+    transition: box-shadow .25s ease;
+}
+.thsin-cause-row:hover { box-shadow: var(--thsin-shadow-hover); }
+.thsin-cause-img, .thsin-about-img {
+    width: 100%; height: 100%; min-height: 260px; object-fit: cover;
+    border-radius: 14px; display: block;
+}
+.cta-section .cta-content h2, .cta-section h2 { color: #fff; }
+@media (max-width: 767px) {
+    .thsin-cause-row { padding: 16px 2px; }
+    .thsin-cause-img, .thsin-about-img { min-height: 200px; margin-bottom: 18px; }
+}
+/* Equal-height rows where card columns are present */
+.row:has(> .thsin-card-col) { display: flex; flex-wrap: wrap; }
+.row:has(> .thsin-card-col):before, .row:has(> .thsin-card-col):after { display: none; }

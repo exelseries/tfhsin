@@ -8,7 +8,7 @@
         </div>
         <div class="row">
             @forelse($teamMembers as $member)
-                <div class="col-md-3 xs-padding mb-30">
+                <div class="col-md-3 col-sm-6 xs-padding mb-30 thsin-card-col">
                     <article class="thsin-card">
                         @if($member->image_path)
                             <img class="thsin-card-img" src="{{ $member->imageUrl() }}" alt="{{ $member->name }}, {{ $member->role }}">

@@ -8,14 +8,14 @@
         </div>
         <div class="row">
             @forelse($posts as $post)
-                <div class="col-md-4 padding-15 mb-30">
+                <div class="col-md-4 col-sm-6 padding-15 mb-30 thsin-card-col">
                     <article class="thsin-card">
                         <img class="thsin-card-img" src="{{ $post->imageUrl() }}" alt="{{ $post->title }}">
                         <div class="thsin-card-body">
                             <p class="thsin-meta"><i class="fa fa-clock-o"></i> {{ optional($post->published_at)->format('F d, Y') ?? '' }}</p>
                             <h3><a href="{{ route('site.blog-single', $post->slug) }}">{{ $post->title }}</a></h3>
                             <p>{{ $post->excerpt }}</p>
-                            <a href="{{ route('site.blog-single', $post->slug) }}" class="read-more">Read More</a>
+                            <a href="{{ route('site.blog-single', $post->slug) }}" class="thsin-pill-btn">Read More <i class="ti-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 </div>

@@ -205,4 +205,22 @@
         }
     });
              
+/*=========================================================================
+  THSIN read-more collapse (ED welcome)
+=========================================================================*/
+    $('[data-read-more]').on('click', function () {
+        var $btn = $(this);
+        var $panel = $('#' + $btn.attr('aria-controls'));
+        var expanded = $btn.attr('aria-expanded') === 'true';
+        if (expanded) {
+            $panel.slideUp(250, function () { $panel.attr('hidden', true); });
+            $btn.attr('aria-expanded', 'false');
+            $btn.find('[data-read-more-label]').text('Read more');
+        } else {
+            $panel.removeAttr('hidden').hide().slideDown(250);
+            $btn.attr('aria-expanded', 'true');
+            $btn.find('[data-read-more-label]').text('Read less');
+        }
+    });
+
 })(jQuery);

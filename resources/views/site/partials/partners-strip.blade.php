@@ -7,7 +7,7 @@
         </div>
         <div class="row">
             @forelse($sponsors as $sponsor)
-                <div class="col-md-3 col-sm-6 xs-padding">
+                <div class="col-md-3 col-sm-6 col-xs-6 xs-padding">
                     <div class="thsin-partner-name">
                         @if($sponsor->logo_path)
                             <img src="{{ $sponsor->imageUrl() }}" alt="{{ $sponsor->name }}" style="max-height:56px;max-width:100%;">
