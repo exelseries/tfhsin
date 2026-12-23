@@ -144,6 +144,9 @@ a:hover, a:focus { color: var(--thsin-forest); }
 .footer-bottom { background: var(--thsin-deep-1); }
 .footer-bottom p, .footer-bottom a { color: var(--thsin-sage); }
 .footer-bottom a:hover { color: var(--thsin-gold-light); }
+.thsin-dev-credit { display: block; margin-top: 4px; font-size: 13px; color: var(--thsin-sage); }
+.footer-bottom .thsin-dev-credit a { color: var(--thsin-gold-light); font-weight: 600; padding: 0; text-decoration: none; }
+.footer-bottom .thsin-dev-credit a:hover { color: #fff; text-decoration: underline; }
 #scroll-to-top { background-color: var(--thsin-gold); color: var(--thsin-deep-1); }
 #scroll-to-top:hover { background-color: var(--thsin-forest); color: #fff; }
 
